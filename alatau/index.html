@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('../fonts/Montserrat.ttf'); font-weight: 100 900; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+.layer { position: absolute; inset: 0; }
+#sub { position: absolute; left: 90px; right: 90px; top: 1450px; transform-origin: 50% 50%;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; row-gap: 8px; text-align: center; }
+.w { display: inline-block; position: relative; font-family: 'Montserrat'; font-weight: 800; font-size: 64px; line-height: 1.18; color: #fff;
+  -webkit-text-stroke: 12px #2a160e; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(20,8,4,.55); transition: none; }
+.w.on { color: #FFD34D; }
+.w.em { padding: 0 14px; }
+.w.em i, .w.em2 i { position: absolute; left: 0; right: 0; top: 6%; bottom: 2%; border-radius: 16px; z-index: -1; transform-origin: 0 50%;
+  border: 4px solid #2a160e; box-shadow: 0 6px 0 rgba(20,8,4,.55); }
+.w.em i { background: #FFD34D; }
+.w.em2 { padding: 0 14px; }
+.w.em2 i { background: #C8283A; }
+.w.em.lit { color: #2a160e; -webkit-text-stroke: 0; text-shadow: none; }
+.w.em2.lit { color: #fff; -webkit-text-stroke: 0; text-shadow: none; }
+#badge { position: absolute; left: 40px; top: 60px; padding: 10px 22px 10px 18px; border-radius: 30px; background: rgba(20,10,8,.55);
+  border: 2px solid rgba(246,235,221,.7); color: #F6EBDD; font-family: 'Montserrat'; font-weight: 700; font-size: 28px; letter-spacing: .5px; }
+#badge b { color: #FFD34D; }
+</style></head>
+<body>
+<svg id="svgB" class="layer" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<svg id="svgA" class="layer" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="badge"><b>◆</b> шежіре бойынша</div>
+<div id="sub"></div>
+<script src="lib.js"></script>
+<script src="timing.js"></script>
+<script src="scenes.js"></script>
+<script>
+const DEFS = `<defs>
+<filter id="sticker" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#F6EBDD"/><feComposite in2="d" operator="in" result="o"/>
+<feOffset in="o" dy="8" result="sh0"/><feFlood flood-color="#000" flood-opacity=".25"/><feComposite in2="sh0" operator="in" result="sh"/>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="blur6" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="blur8" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .09 0"/></filter>
+<radialGradient id="vig" cx=".5" cy=".5" r=".78"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<linearGradient id="subband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>`;
+const XF = 0.3;
+function sceneSVG(sc, t) {
+  const u = clamp((t - sc.start) / (sc.end - sc.start));
+  const z = 1 + 0.045 * u, cx = 540, cy = 860;
+  return DEFS + `<g transform="translate(${cx},${cy}) scale(${z}) translate(${-cx},${-cy})">${SCENE_FN[sc.k](t, u, sc)}</g>
+  <rect y="1240" width="1080" height="440" fill="url(#subband)"/><rect width="1080" height="1920" fill="url(#vig)"/><rect width="1080" height="1920" filter="url(#grain)" opacity=".6"/>`;
+}
+// subtitle cards: merge stand-alone dashes into previous word
+for (const c of CARDS) {
+  const ws = [];
+  for (const w of c.words) { if (w.w === '—' && ws.length) ws[ws.length - 1].w += ' —'; else ws.push({ ...w }); }
+  c.ws = ws;
+}
+const sub = document.getElementById('sub');
+let lastC = -1;
+function draw(t) {
+  const i = SC.findIndex(s => t >= s.start && t < s.end);
+  const sc = SC[i < 0 ? SC.length - 1 : i];
+  const A = document.getElementById('svgA'), B = document.getElementById('svgB');
+  const prev = SC[SC.indexOf(sc) - 1];
+  if (prev && t - sc.start < XF) {
+    B.innerHTML = sceneSVG(prev, t); A.innerHTML = sceneSVG(sc, t);
+    A.style.opacity = ease((t - sc.start) / XF);
+  } else { B.innerHTML = ''; A.innerHTML = sceneSVG(sc, t); A.style.opacity = 1; }
+  // subtitles
+  const ci = CARDS.findIndex((c, k) => t >= c.start - .08 && (k + 1 === CARDS.length || t < CARDS[k + 1].start - .08));
+  if (ci !== lastC) {
+    sub.innerHTML = ci < 0 ? '' : CARDS[ci].ws.map(w => `<span class="w ${w.c}">${w.c ? '<i></i>' : ''}${w.w}</span>`).join('');
+    lastC = ci;
+  }
+  if (ci >= 0) {
+    const c = CARDS[ci], k = back((t - c.start + .08) / .28);
+    const last = ci === CARDS.length - 1, out = last ? 0 : 0;
+    sub.style.transform = `translateY(-50%) scale(${.85 + .15 * k})`;
+    sub.style.opacity = clamp((t - c.start + .08) / .12);
+    [...sub.children].forEach((el, j) => {
+      const w = c.ws[j], nx = c.ws[j + 1] ? c.ws[j + 1].t : c.end;
+      const on = t >= w.t && t < Math.max(nx, w.t + .25);
+      if (w.c) {
+        const a = ease((t - w.t + .02) / .2);
+        el.querySelector('i').style.transform = `scaleX(${a})`;
+        el.classList.toggle('lit', a > .5);
+        el.style.transform = `scale(${1 + .1 * Math.sin(Math.PI * clamp((t - w.t) / .3))}) rotate(${-2 * a}deg)`;
+      } else el.classList.toggle('on', on);
+    });
+  }
+}
+window.TOTAL_DUR = TOTAL;
+</script></body></html>

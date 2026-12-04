@@ -50,3 +50,32 @@ python3 render.py  # видео + SRT
 python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
 node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
+
+---
+# «Алатау» — Құлшығаш шежіресі (`out/alatau_video.mp4`, ~65 сек, 1080×1920)
+Референс видеоның стилінде: жалпақ 2D кейіпкерлер (қалпақ, тақия, бөрік, кимешек, дулыға, шапан, бұрым),
+стикер-контур, жоғарыда «пилюля» атаулар, шежіре сызбалары, жұлдызды/шапақ фондар, түйіршік пен виньетка.
+
+- **Хук (0–4 сек):** алтын «АЛАТАУ!» жазуы дірілмен шығады + «ҚОҢЫРАТ ҰРАНЫ», «ҚАЙ АТАДАН?» белгілері, төмен «бум» дыбысы.
+- **Субтитр:** әр жол — бір кадр (`alatau/script.json`, `|` — кадр бөлгіш). Айтылып жатқан сөз сарыға боялады.
+- **Мән беретін сөздер:** `*сөз*` — сары маркер-плашка, `~сөз~` — қызыл плашка (қайтыс, емес...), сөз айтылғанда «сызылып» шығады.
+- Сол жақ жоғарыда тұрақты «шежіре бойынша» белгісі.
+- Сахналар: 1 дала+сарбаздар · 2 Құлшығаш + тізбек (Мелде би ✕) · 3 Орын би сызбасы · 4 киіз үй (шаңырақ), Жезбике, әмеңгерлік ·
+  5 бесік, «Көктің ұлы» · 6 үш бұтақты ағаш → Досай → Жиенәлі · 7 Алатау батыр, ту, қол · 8 ұран/таңба (босаға) · 9 жүргізуші, «Комментарийге жаз ↓».
+
+## Дауыс
+`assets/voice_alatau.wav` — қазақша TTS (facebook/mms-tts-kaz), референстегі ер адам дауысының **биіктігі, интонация
+ауқымы және тембр спектріне** жақындатылған (WORLD вокодер + спектр EQ). Референстен тек статистика сақталады: `alatau/voice_profile.json`.
+Нақты дауыс клондау жасалған жоқ — қажет болса, өз дауысыңызды/рұқсаты бар дикторды жазып, `assets/voice_alatau.wav`-ты ауыстырыңыз
+да, `transcribe.py` → `align.py` → `render.js` іске қосыңыз.
+
+## Қайта жасау
+```
+pip install torch transformers pyworld librosa soundfile scipy faster-whisper demucs
+python -m demucs --two-stems vocals ref.wav            # референстен дауысты бөлу
+python alatau/profile.py separated/.../vocals.wav       # -> voice_profile.json
+python alatau/voice.py                                  # -> assets/voice_alatau.wav, sentences.json
+python alatau/transcribe.py && python3 alatau/align.py  # -> alatau/timing.js
+node alatau/render.js                                   # -> out/alatau_video.mp4 (музыка: alatau/music.py)
+python3 alatau/srt.py                                   # -> out/alatau_subtitles.srt (CapCut үшін)
+```
