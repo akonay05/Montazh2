@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Bad Script'; src: url('../fonts/BadScript-Regular.ttf'); }
+@font-face { font-family: 'Montserrat'; src: url('../fonts/Montserrat.ttf'); font-weight: 100 900; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; }
+.layer { position: absolute; inset: 0; }
+#band { position: absolute; left: 0; right: 0; top: 1090px; height: 640px;
+  background: linear-gradient(transparent, rgba(8,10,30,.62) 35%, rgba(8,10,30,.62) 65%, transparent); }
+#sub { position: absolute; left: 60px; right: 60px; top: 1410px; transform: translateY(-50%);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 18px; row-gap: 0; text-align: center; }
+#sub.big { top: 330px; }
+.w { display: inline-block; font-family: 'Montserrat'; font-weight: 700; font-size: 62px; line-height: 1.32; color: #fff;
+  text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+.em, .em2 { font-family: 'Bad Script'; font-weight: 400; font-size: 88px; line-height: 1.1; }
+.em { color: #FFD65C; text-shadow: 0 0 18px rgba(255,150,40,.75), 0 3px 8px rgba(0,0,0,.85); }
+.em2 { color: #FF9C9C; text-shadow: 0 0 18px rgba(230,60,60,.7), 0 3px 8px rgba(0,0,0,.85); }
+.big .w { font-family: 'Bad Script'; font-weight: 400; font-size: 170px; }
+#hook { position: absolute; left: 0; right: 0; top: 70px; font-family: 'Bad Script'; }
+#hook div { position: absolute; white-space: nowrap; }
+#h1 { left: 60px; top: 0; font-size: 96px; color: #fff; transform: rotate(-4deg); text-shadow: 0 0 20px rgba(120,140,255,.7), 0 4px 10px rgba(0,0,0,.8); }
+#h2 { right: 60px; top: 110px; font-size: 118px; color: #FFD65C; transform: rotate(-4deg); text-shadow: 0 0 22px rgba(255,150,40,.8), 0 4px 10px rgba(0,0,0,.8); }
+</style></head>
+<body>
+<div id="stage"><svg id="svgA" class="layer" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<svg id="svgB" class="layer" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="band"></div>
+<div id="hook"><div id="h1">Бәрі сәбиге қуанды...</div><div id="h2">ал ана ше?</div></div>
+<div id="sub"></div>
+<script src="lib.js"></script>
+<script src="timing.js"></script>
+<script src="scenes.js"></script>
+<script>
+const DEFS = `<defs><filter id="gray"><feColorMatrix type="saturate" values="0.2"/><feComponentTransfer><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".9"/></feComponentTransfer></filter>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>`;
+const XF = 0.35;
+function sceneSVG(sc, t) {
+  const u = clamp((t - sc.start) / (sc.end - sc.start));
+  const z = 1 + 0.05 * u, cx = 540, cy = 900;
+  return DEFS + `<g transform="translate(${cx},${cy}) scale(${z}) translate(${-cx},${-cy})">${SCENE_FN[sc.k](t, u, sc)}</g><rect width="1080" height="1920" fill="url(#vig)"/>`;
+}
+function markup(p) {
+  return p.t.split(/\s+/).map(w => {
+    let cls = 'w';
+    if (w.includes('*')) { cls += ' em'; w = w.replace(/\*/g, ''); }
+    else if (w.includes('~')) { cls += ' em2'; w = w.replace(/~/g, ''); }
+    return `<span class="${cls}">${w}</span>`;
+  }).join('');
+}
+let lastP = -1;
+const sub = document.getElementById('sub');
+function draw(t) {
+  const i = SCENES.findIndex(s => t >= s.start && t < s.end);
+  const sc = SCENES[i < 0 ? SCENES.length - 1 : i];
+  const A = document.getElementById('svgA'), B = document.getElementById('svgB');
+  A.innerHTML = sceneSVG(sc, t);
+  const prev = SCENES[SCENES.indexOf(sc) - 1];
+  if (prev && t - sc.start < XF) { B.innerHTML = sceneSVG(prev, t); B.style.opacity = 1 - (t - sc.start) / XF; }
+  else { B.innerHTML = ''; B.style.opacity = 0; }
+  // hook
+  const hk = document.getElementById('hook');
+  const ho = Math.min(ease((t - .1) / .6), 1 - ease((t - HOOK_END + .4) / .4));
+  hk.style.opacity = ho;
+  document.getElementById('h2').style.opacity = ease((t - .6) / .6);
+  // subtitles
+  const pi = PHRASES.findIndex(p => t >= p.start && t < p.end + (p === PHRASES[PHRASES.length - 1] ? 5 : 0));
+  if (pi !== lastP) { sub.innerHTML = pi >= 0 ? markup(PHRASES[pi]) : ''; sub.className = pi >= 0 && PHRASES[pi].big ? 'big' : ''; lastP = pi; }
+  document.getElementById('band').style.opacity = pi >= 0 && PHRASES[pi].big ? 0 : 1;
+  if (pi >= 0) {
+    const p = PHRASES[pi];
+    const out = pi === PHRASES.length - 1 ? 0 : ease((t - p.end + .18) / .18);
+    [...sub.children].forEach((el, k) => {
+      const a = ease((t - p.wt[k] + .04) / 0.22);
+      const em = el.classList.contains('em') || el.classList.contains('em2');
+      const sc = em ? 1.3 - .3 * a : 1;
+      el.style.opacity = a * (1 - out);
+      el.style.transform = `translateY(${(1 - a) * 22}px) scale(${sc})`;
+    });
+  }
+}
+window.TOTAL_DUR = TOTAL;
+</script></body></html>

@@ -41,3 +41,12 @@ python3 align.py   # мәтінді дауыс уақытымен сәйкест
 python3 render.py  # видео + SRT
 ```
 Мән беретін сөздер тізімі, хук және соңғы мәтін — `render.py` басындағы `HOOK`, `EMPH`, `END_TEXT`.
+
+---
+# Мульт нұсқа (`out/cartoon_video.mp4`, 57 сек)
+2D мультфильм стилі: кейіпкерлер мен сахналар кодпен салынған (`cartoon/lib.js`, `cartoon/scenes.js`).
+Дауыс: `assets/voice_short.mp3` (+ жұмсақ синтезделген пианино әуені фонда).
+```
+python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
+node cartoon/render.js           # видео -> out/cartoon_video.mp4
+```
