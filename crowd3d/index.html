@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Көпшілік қайда — бәрі сонда</title>
+<style>
+@font-face { font-family: 'Cormorant'; src: url('../fonts/CormorantGaramond.ttf'); font-weight: 300 700; }
+@font-face { font-family: 'Cormorant'; src: url('../fonts/CormorantGaramond-Italic.ttf'); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: 'InterTight'; src: url('../fonts/InterTight.ttf'); font-weight: 100 900; }
+html, body { margin: 0; padding: 0; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: #070708; }
+#stage canvas { position: absolute; inset: 0; }
+#fx { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; pointer-events: none; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.txt { position: absolute; left: 0; right: 0; text-align: center; color: #fff; pointer-events: none;
+  text-shadow: 0 2px 24px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.5); }
+#sub { top: 1300px; font-family: 'InterTight'; font-weight: 500; font-size: 56px; letter-spacing: -0.01em; line-height: 1.15; padding: 0 90px; }
+#sub .w { display: inline-block; margin: 0 .13em; transition: none; }
+#sub .a { font-family: 'Cormorant'; font-style: italic; font-weight: 500; font-size: 80px; color: #e9c987; letter-spacing: 0; }
+#title { top: 560px; font-family: 'Cormorant'; font-weight: 400; font-size: 108px; line-height: 1.02; }
+#title .w { display: inline-block; margin: 0 .12em; }
+#title .l2 { font-style: italic; color: #e9c987; font-size: 120px; }
+#title .kick { display: block; font-family: 'InterTight'; font-weight: 300; font-size: 26px; letter-spacing: .5em; color: rgba(255,255,255,.75); margin-bottom: 34px; }
+#center { top: 760px; font-family: 'Cormorant'; font-style: italic; font-weight: 400; font-size: 150px; }
+#center .g { color: #e9c987; }
+#end { top: 700px; }
+#end .main { font-family: 'Cormorant'; font-style: italic; font-weight: 400; font-size: 128px; color: #f1d69c; line-height: 1; }
+#end .rule { width: 0; height: 1px; background: linear-gradient(90deg, transparent, #e9c987, transparent); margin: 44px auto 34px; }
+#end .small { font-family: 'InterTight'; font-weight: 300; font-size: 26px; letter-spacing: .5em; color: rgba(255,255,255,.8); padding-left: .5em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="fx"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+  <div id="title" class="txt"></div>
+  <div id="center" class="txt"></div>
+  <div id="sub" class="txt"></div>
+  <div id="end" class="txt"><div class="main">Өз жолыңмен жүр.</div><div class="rule"></div><div class="small">ӨЗ УАҚЫТЫҢМЕН</div></div>
+  <div id="fade"></div>
+</div>
+<script src="timing.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
