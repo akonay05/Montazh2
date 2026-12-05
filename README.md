@@ -57,3 +57,14 @@ node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
 node reel/render.js
 ```
+
+---
+# Майлы бояу (oil painting) нұсқасы — Remotion (`out/reel_oil.mp4`, 25 сек)
+Сол мәтін: жасыл тақтада үлкен әріп (Roboto Condensed) + астында курсив (Cormorant Garamond).
+Сурет SVG-фильтрмен майлы бояуға айналады (жағыс шеттері + кенеп текстурасы).
+Мәтінді өзгерту: `oil/src/scenes.js` → `SLIDES`.
+```
+cd oil && npm i
+npm run studio    # браузерде алдын ала қарау
+npx remotion render src/index.ts Reel ../out/reel_oil.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell
+```
