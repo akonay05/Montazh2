@@ -50,3 +50,14 @@ python3 render.py  # видео + SRT
 python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
 node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
+
+---
+# Mahrem Dopamine жарнамасы (`out/mahrem_video.mp4`, 33.6 сек)
+Стиль: Pinterest референстері бойынша product motion (`STYLE_REF.md`), сценарий: `SCRIPT_MAHREM.md`.
+Дауыс: `assets/voice_mahrem.mp3` · сөз уақыттары: `data/whisper_words_mahrem.json`.
+Анимация: `motion/index.html` (canvas, `draw(t)`), өнім: `motion/can.png`, `motion/photo_cans.jpg`.
+```
+python3 motion/audio.py      # музыка + SFX -> out/mahrem_music.wav, out/mahrem_sfx.wav
+node motion/render.js        # кадрлар -> out/mahrem_silent.mp4
+# соңғы микс (дауыс + ducking музыка + SFX) — ffmpeg командасы motion/mix.sh ішінде
+```

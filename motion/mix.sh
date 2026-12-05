@@ -1,0 +1,3 @@
+#!/bin/sh
+# Final mix: voice (normalized) + music ducked under voice + SFX -> out/mahrem_video.mp4
+ffmpeg -v error -y -i out/mahrem_silent.mp4 -i assets/voice_mahrem.mp3 -i out/mahrem_music.wav -i out/mahrem_sfx.wav -filter_complex "[1:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5:LRA=9,apad,asplit=2[v][vsc];[2:a]volume=0.32[m];[m][vsc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=350[md];[3:a]volume=0.45[s];[v][md][s]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t 33.6 -movflags +faststart out/mahrem_video.mp4
