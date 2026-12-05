@@ -50,3 +50,10 @@ python3 render.py  # видео + SRT
 python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
 node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
+
+---
+# Рилс: «Ана болғанша білмеген 5 шындық» (`out/reel_5_shyndyk.mp4`, 25 сек)
+Дауыссыз, экрандағы мәтін + пианино. Мәтінді өзгерту: `reel/index.html` ішіндегі `SLIDES`.
+```
+node reel/render.js
+```
