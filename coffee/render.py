@@ -460,10 +460,10 @@ def main():
     # Дыбыс: дауыс (тазартылған, қаттылығы теңестірілген) + музыка (дауыс астында басылады) + SFX
     subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', SRC, '-i', os.path.join(tmp, 'music.wav'), '-i', os.path.join(tmp, 'music_sfx.wav'),
         '-filter_complex',
-        '[1:a]highpass=f=80,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5:LRA=7,asplit=2[v][sc];'
-        '[2:a]volume=0.32[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
-        '[3:a]volume=0.55[s];[v][md][s]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95[a]',
-        '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT])
+        '[1:a]highpass=f=80,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100,asplit=2[v][sc];'
+        '[2:a]volume=0.32,apad[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
+        '[3:a]volume=0.55[s];[v][md][s]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.95,apad[a]',
+        '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', f'{NF / FPS:.3f}', '-movflags', '+faststart', OUT])
     print('done', OUT)
 
 if __name__ == '__main__':
