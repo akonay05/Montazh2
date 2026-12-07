@@ -281,9 +281,9 @@ O.S4 = add(fx, `<div class="abs" style="left:${PL(-1)}px;top:250px;width:480px;h
       <g id="s4n" style="transform-origin:210px 230px"><path d="M204 230 L210 70 L216 230Z" fill="#fff"/><circle cx="210" cy="230" r="22" fill="#fff"/><circle cx="210" cy="230" r="9" fill="#2a1456"/></g>
     </svg>
     <div id="s4pct" class="big" style="text-align:center;font-size:64px;margin-top:10px">0%</div></div>
-  <div id="s4f1" class="abs" style="left:30px;top:600px;width:230px;height:192px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))">${SV.burger}</div>
-  <div id="s4f2" class="abs" style="left:250px;top:580px;width:210px;height:210px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))">${SV.donut}</div>
-  <div id="s4f3" class="abs" style="left:150px;top:480px;width:180px;height:180px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))">${SV.donut}</div></div>`);
+  <div id="s4f1" class="abs" style="left:0px;top:600px;width:300px;height:250px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))">${SV.burger}</div>
+  <div id="s4f2" class="abs" style="left:230px;top:590px;width:270px;height:270px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))">${SV.donut}</div>
+  <div id="s4f3" class="abs" style="left:130px;top:470px;width:230px;height:230px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))">${SV.donut}</div></div>`);
 O.S5 = add(fx, `<div class="abs" style="left:${PL(1)}px;top:250px;width:480px;height:1000px">
   <div id="s5ar" class="abs" style="left:150px;top:250px;width:200px;height:300px;filter:drop-shadow(0 0 30px rgba(255,197,77,.7))">${SV.arrowUp}</div>
   <div id="s5sp" class="abs" style="left:0;top:200px;width:480px;height:500px"></div>
