@@ -21,8 +21,13 @@ pm.paste(255, (14, 14, pw - 14, ph - 14))
 pm = pm.filter(ImageFilter.GaussianBlur(9))
 
 
+# CapCut transition frames in the source (flash / red tint) -> replaced by clean neighbours
+REPL = {**{i: 102 for i in range(104, 108)}, **{i: 112 for i in range(108, 112)},
+        **{i: 340 for i in range(341, 347)}, **{i: 354 for i in range(347, 354)}}
+
+
 def clean(i):
-    im = Image.open(f'{src}/f{i:04d}.jpg').convert('RGB')
+    im = Image.open(f'{src}/f{REPL.get(i, i):04d}.jpg').convert('RGB')
     patch = im.crop((BOX[0] + SHIFT, BOX[1], BOX[2] + SHIFT, BOX[3]))
     im.paste(patch, BOX[:2], pm)
     return im
@@ -32,6 +37,7 @@ masks = {int(f[1:5]) for f in os.listdir(mdir) if f.startswith('m')}
 
 
 def mask(i):
+    i = REPL.get(i, i)
     if i in masks:
         return np.asarray(Image.open(f'{mdir}/m{i:04d}.png').convert('L'), np.float32)
     if i - 1 in masks and i + 1 in masks:

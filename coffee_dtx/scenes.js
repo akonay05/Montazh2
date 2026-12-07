@@ -129,7 +129,9 @@ function camera(t) {
     if (!prev) { // coming from gfx: slide in from the side
       prev = { ...cur, tx: cur.tx + (b.side || 1) * 420 * (cur.bg ? 0 : 1), S: cur.S * (cur.bg ? 1.12 : 1) };
     }
-    return { S: lerp(prev.S, cur.S, e), tx: lerp(prev.tx, cur.tx, e), ty: lerp(prev.ty, cur.ty, e), bg: lerp(prev.bg, cur.bg, e) };
+    // the original background fades quickly so its frame edge never shows while the person moves
+    const eb = cur.bg > prev.bg ? ioc(cl((lt - .3) / .25)) : ioc(cl(lt / .22));
+    return { S: lerp(prev.S, cur.S, e), tx: lerp(prev.tx, cur.tx, e), ty: lerp(prev.ty, cur.ty, e), bg: lerp(prev.bg, cur.bg, eb) };
   }
   return cur;
 }
@@ -546,7 +548,8 @@ function updFinish(t) {
 
 // ---------------------------------------------------------------- main
 window.draw = async function (t) {
-  await drawVideo(t);
+  const cam = await drawVideo(t);
+  $('ffade').style.opacity = cam.hidden ? 0 : (1 - cam.bg);
   updBack(t);
   updOverlays(t);
   updGfx(t);
