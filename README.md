@@ -60,4 +60,10 @@ python3 coffee/render_coffee.py путь/к/видео.mov     # --preview 6 н�
 python3 coffee/render_coffee.py видео.mov --music none           # музыкасыз (тренд әнді Reels/TikTok ішінде қосу үшін)
 python3 coffee/render_coffee.py видео.mov --music трек.mp3       # өз трегіңіз: дауыс шыққанда өзі бәсеңдейді
 ```
+Фон музыка (өзіміз синтездеген, авторлық құқықсыз, 112 BPM):
+```
+python3 coffee/make_music.py out/coffee_music.wav 26.6
+python3 coffee/render_coffee.py видео.mov --music out/coffee_music.wav   # дауыс шыққанда музыка өзі бәсеңдейді
+```
+Дауыстағы артқы шу RNNoise (`assets/rnnoise/sh.rnnn`) + FFT шумоподавление арқылы тазаланады.
 Мәтін мен уақыттар — `coffee/render_coffee.py` ішіндегі `CHUNKS`, `HABITS`, `TICK`.

@@ -381,24 +381,30 @@ if args.stills:
 
 os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 tmp_audio = os.path.abspath(args.out) + '.bed.wav'
+RNN = os.path.relpath(os.path.join(ROOT, 'assets', 'rnnoise', 'sh.rnnn'))   # speech denoiser model (RNNoise)
 if args.music not in ('bed', 'none'):   # own track: trimmed, faded, ducked under the voice
     EXT_IN = ['-i', args.music]
-    EXT_MIX = (f'[3:a]aresample=48000,atrim=0:{DUR},afade=t=out:st={DUR - 1.2}:d=1.2,volume=0.35[m];'
+    EXT_MIX = (f'[3:a]aresample=48000,atrim=0:{DUR},afade=t=out:st={DUR - 1.2}:d=1.2,volume=0.28[m];'
                '[v]asplit[v1][v2];[m][v2]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[md];'
-               '[v1][b][md]amix=inputs=3:duration=first:normalize=0[a]')
+               '[v1][b][md]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.85:level=false[a]')
 else:
-    EXT_IN = []; EXT_MIX = '[v][b]amix=inputs=2:duration=first:normalize=0[a]'
+    EXT_IN = []; EXT_MIX = '[v][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.85:level=false[a]'
 build_audio(tmp_audio)
+GRAPH = ('[1:a]aresample=48000,highpass=f=80,arnndn=m=' + RNN + ':mix=0.95,afftdn=nr=12:nf=-50:tn=1,'
+         'agate=threshold=0.02:ratio=3:attack=5:release=200:range=0.1,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,'
+         'loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[v];[2:a]volume=0.55[b];' + EXT_MIX)
+GRAPH = GRAPH.replace('[1:a]', '[0:a]').replace('[2:a]', '[1:a]').replace('[3:a]', '[2:a]')
+mix_wav = os.path.abspath(args.out) + '.mix.wav'
+# audio is rendered on its own first: mixing it inside the piped video encode cut its tail off
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', args.src, '-i', tmp_audio] + EXT_IN +
+               ['-filter_complex', GRAPH, '-map', '[a]', '-t', str(DUR), '-ar', '48000', mix_wav], check=True)
 enc = subprocess.Popen([
     'ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-    '-i', args.src, '-i', tmp_audio] + EXT_IN + [
-    '-filter_complex', '[1:a]aresample=48000,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,'
-                       'loudnorm=I=-15:TP=-1.5:LRA=9[v];[2:a]volume=0.55[b];' + EXT_MIX,
-    '-map', '0:v', '-map', '[a]', '-t', str(DUR),
+    '-i', mix_wav, '-map', '0:v', '-map', '1:a', '-t', str(DUR),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', args.out], stdin=subprocess.PIPE)
 for i, fr in frames():
     enc.stdin.write(compose(fr, i / FPS).tobytes())
     if i % 90 == 0: print(f'{i / FPS:5.1f}s / {DUR:.1f}s', flush=True)
-enc.stdin.close(); enc.wait(); os.remove(tmp_audio)
+enc.stdin.close(); enc.wait(); os.remove(tmp_audio); os.remove(mix_wav)
 print('done ->', args.out)
