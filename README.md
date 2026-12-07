@@ -57,5 +57,7 @@ node cartoon/render.js           # видео -> out/cartoon_video.mp4
 «−15 КГ» толық экран, видео карточкаға кішірейетін чек-лист, punch-in зум, фон музыка + whoosh/tick дыбыстары.
 ```
 python3 coffee/render_coffee.py путь/к/видео.mov     # --preview 6 немесе --stills 3,10 тексеру үшін
+python3 coffee/render_coffee.py видео.mov --music none           # музыкасыз (тренд әнді Reels/TikTok ішінде қосу үшін)
+python3 coffee/render_coffee.py видео.mov --music трек.mp3       # өз трегіңіз: дауыс шыққанда өзі бәсеңдейді
 ```
 Мәтін мен уақыттар — `coffee/render_coffee.py` ішіндегі `CHUNKS`, `HABITS`, `TICK`.

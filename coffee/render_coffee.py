@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ap = argparse.ArgumentParser()
 ap.add_argument('src'); ap.add_argument('--out', default='out/coffee_reels.mp4')
+ap.add_argument('--music', default='bed', help="'bed' = built-in beat, 'none' = voice + sfx only, or a path to your own track")
 ap.add_argument('--preview', type=float); ap.add_argument('--stills', help='comma separated times -> png only')
 args = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -341,7 +342,7 @@ def build_audio(path):
     music *= 0.5
     fade = np.ones(n); m = int(0.8 * SR); e = int(SRC_DUR * SR)
     fade[e - m:e] = np.linspace(1, 0, m); fade[e:] = 0
-    out += music * fade
+    if args.music == 'bed': out += music * fade
     def whoosh(t0):
         x = tt(0.45); nz = rng.normal(0, 1, len(x))
         k = np.exp(-((x - 0.22) / 0.11) ** 2)
@@ -380,12 +381,19 @@ if args.stills:
 
 os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 tmp_audio = os.path.abspath(args.out) + '.bed.wav'
+if args.music not in ('bed', 'none'):   # own track: trimmed, faded, ducked under the voice
+    EXT_IN = ['-i', args.music]
+    EXT_MIX = (f'[3:a]aresample=48000,atrim=0:{DUR},afade=t=out:st={DUR - 1.2}:d=1.2,volume=0.35[m];'
+               '[v]asplit[v1][v2];[m][v2]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[md];'
+               '[v1][b][md]amix=inputs=3:duration=first:normalize=0[a]')
+else:
+    EXT_IN = []; EXT_MIX = '[v][b]amix=inputs=2:duration=first:normalize=0[a]'
 build_audio(tmp_audio)
 enc = subprocess.Popen([
     'ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-    '-i', args.src, '-i', tmp_audio,
+    '-i', args.src, '-i', tmp_audio] + EXT_IN + [
     '-filter_complex', '[1:a]aresample=48000,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,'
-                       'loudnorm=I=-15:TP=-1.5:LRA=9[v];[2:a]volume=0.55[b];[v][b]amix=inputs=2:duration=first:normalize=0[a]',
+                       'loudnorm=I=-15:TP=-1.5:LRA=9[v];[2:a]volume=0.55[b];' + EXT_MIX,
     '-map', '0:v', '-map', '[a]', '-t', str(DUR),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', args.out], stdin=subprocess.PIPE)
