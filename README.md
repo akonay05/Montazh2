@@ -50,3 +50,12 @@ python3 render.py  # видео + SRT
 python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
 node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
+
+---
+# Coffee DTX reels (`out/coffee_reels.mp4`, 26 сек)
+Тірі видеоны референс стилінде монтаждау: үстіңгі бейдж, «0/4 → 4/4» есептегіш, субтитр (кіші жол + үлкен Oswald сөз),
+«−15 КГ» толық экран, видео карточкаға кішірейетін чек-лист, punch-in зум, фон музыка + whoosh/tick дыбыстары.
+```
+python3 coffee/render_coffee.py путь/к/видео.mov     # --preview 6 немесе --stills 3,10 тексеру үшін
+```
+Мәтін мен уақыттар — `coffee/render_coffee.py` ішіндегі `CHUNKS`, `HABITS`, `TICK`.
