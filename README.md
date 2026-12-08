@@ -50,3 +50,16 @@ python3 render.py  # видео + SRT
 python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
 node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
+
+---
+# Реклама: «Бұл видеоны Claude жасады» (`out/claude_ad.mp4`, 26 сек, Reels 9:16)
+- Дауыс: edge-tts `kk-KZ-DauletNeural` → `claude_ad/voice.mp3`, сөз уақыттары `claude_ad/words.json`
+- Субтитр сөзбе-сөз дауыспен синхрон (Montserrat Alternates ExtraBold, белсенді сөз секіреді, кілт сөздер маржан түсті)
+- Шрифттер: Montserrat Alternates, Caveat (қолжазба), Unbounded (Claude логотип-мәтіні)
+- 9 анимациялы сахна, фон-музыка мен whoosh/pop эффектілері кодпен синтезделген (`claude_ad/music.py`)
+- Соңы: «Үйренгің келсе — комментарийге жаз» + төменде үлкен **Claude**
+- `out/claude_ad.srt` — субтитр файлы
+```
+python3 claude_ad/tts.py      # мәтінді өзгерту: claude_ad/script_tts.txt
+python3 claude_ad/render.py
+```
