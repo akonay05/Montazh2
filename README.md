@@ -50,3 +50,12 @@ python3 render.py  # видео + SRT
 python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
 node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
+
+---
+# Funbody кофе рилсі (`out/funbody_reel.mp4`, 24.8 сек, 1080×1920)
+Үзілістер кесілген, glass-виджеттер, kallaway split, timeline, сөзбе-сөз субтитр, соңында «Комментарийге КОФЕ деп жазыңыз».
+```
+python3 funbody/render_funbody.py SOURCE.mov            # толық видео + out/funbody_subtitles.srt
+python3 funbody/render_funbody.py SOURCE.mov --still 9.6 # тек тексеру кадрлары
+```
+Мәтін мен уақыт — скрипттегі `WORDS`, кесінділер — `KEEP`.
