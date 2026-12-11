@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Телефонмен монтаж</title>
-<meta name="claude:search" content="Қазақ тіліндегі онлайн-курстың сату беті: телефонмен рилс монтаждауды үйрену, бағасы 1 990 теңге. Бетте 3 бөлімнен тұратын бағдарлама, кімге арналғаны, баға, Telegram арқылы жазылу қадамдары және сұрақ-жауап бар. Көк және сары түсті, үлкен смартфон суреті бар лендинг.">
+<meta name="claude:search" content="Қазақ тіліндегі онлайн-курстың сату беті: телефонмен рилс монтаждауды үйрену, бағасы 1 990 теңге. Бетте 3 бөлімнен тұратын бағдарлама, кімге арналғаны, баға, WhatsApp арқылы жазылу қадамдары және сұрақ-жауап бар. Көк және сары түсті, үлкен смартфон суреті бар лендинг.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -222,7 +222,7 @@ footer{padding:28px max(5vw,16px) 96px;font-size:14px;color:var(--soft);display:
    <li>Әр сабаққа суретті қысқа конспект</li>
    <li>Дайын шаблондар мен субтитр стильдері</li>
    <li>ИИ-құралдарға арналған дайын промпттар</li>
-   <li>Telegram-да авторға сұрақ қоюға болады — өзім жауап беремін</li>
+   <li>Авторға WhatsApp-та сұрақ қоюға болады — өзім жауап беремін</li>
   </ul>
   <div class="bonus"><h3>+ Бонус сыйлық</h3><p>«Рилске 30 хук» — видеоның алғашқы 3 секундына арналған дайын сөйлемдер жинағы.</p></div>
   <h2 style="margin-top:44px">Бұл курс кімге?</h2>
@@ -253,11 +253,11 @@ footer{padding:28px max(5vw,16px) 96px;font-size:14px;color:var(--soft);display:
  <div class="amount">1 990 ₸</div>
  <p class="sm">Бір рет төлейсің · жасырын төлем жоқ · сабақтар сенде қалады</p>
  <p class="up">Бұл — бастапқы баға. Кейін баға көтеріледі.</p>
- <a class="btn tg" href="#price">Telegram арқылы жазылу</a>
+ <a class="btn wa" href="#price">WhatsApp арқылы жазылу</a>
  <div class="how">
-  <div><b>1. Жаз</b>Telegram-ға «Курс» деп хабарлама жібер</div>
+  <div><b>1. Жаз</b>WhatsApp-қа «Курс» деп хабарлама жібер</div>
   <div><b>2. Төле</b>Kaspi арқылы 1 990 ₸ аудар</div>
-  <div><b>3. Үйрен</b>Сабақтар жиналған жабық Telegram-арнаға қосыласың</div>
+  <div><b>3. Үйрен</b>Сабақтар жиналған жабық Telegram-арнаның сілтемесін аласың</div>
  </div>
  <p class="contact" id="contact"></p>
 </div></section>
@@ -285,7 +285,8 @@ footer{padding:28px max(5vw,16px) 96px;font-size:14px;color:var(--soft);display:
  // ===== Осы жерді өзгертіңіз =====
  const CONFIG = {
   author: "Абсалим Акканат",   // атыңыз
-  telegram: ""                  // Telegram username, @ белгісіз, мысалы: absalim_montazh
+  whatsapp: "",                 // WhatsApp нөмірі, тек сандар, мысалы: 77011234567
+  phoneShown: ""                // бетте көрінетін нөмір, мысалы: +7 701 123 45 67
  };
  // ================================
 
@@ -314,8 +315,8 @@ footer{padding:28px max(5vw,16px) 96px;font-size:14px;color:var(--soft);display:
   ["Қандай телефон керек?","Кез келген заманауи iPhone немесе Android. Қымбат модель міндетті емес."],
   ["Қосымшалар ақылы ма?","Курстағы негізгі құралдар тегін. Кейбір қосымша мүмкіндіктер ақылы болуы мүмкін, бірақ курсты өту үшін олар міндетті емес."],
   ["Сабақтар қайда болады?","Барлық сабақ 3 бөлімге бөлініп, бір жабық Telegram-арнаға жиналған. Қалаған уақытта қайталап көре аласың."],
-  ["Төлем қалай жасалады?","Telegram-ға жазасың, Kaspi арқылы 1 990 ₸ аударасың, сабақтар жиналған арнаға бірден қосыласың."],
-  ["Сұрағым болса ше?","Telegram-да жаза бер — сұрағыңа өзім жауап беремін."]
+  ["Төлем қалай жасалады?","WhatsApp-қа жазасың, Kaspi арқылы 1 990 ₸ аударасың, төлемнен кейін сабақтар жиналған Telegram-арнаның сілтемесін жіберемін."],
+  ["Сұрағым болса ше?","WhatsApp-қа жаза бер — сұрағыңа өзім жауап беремін."]
  ];
  document.getElementById('faqs').innerHTML = faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
@@ -323,11 +324,12 @@ footer{padding:28px max(5vw,16px) 96px;font-size:14px;color:var(--soft);display:
  document.getElementById('aname').textContent = CONFIG.author;
  document.getElementById('ava').textContent = (CONFIG.author.trim()[0]||'К').toUpperCase();
  document.getElementById('copy').textContent = '© ' + new Date().getFullYear() + ' Телефонмен монтаж';
- const tg = CONFIG.telegram.replace(/^@/,'').replace(/[^\w]/g,'');
- if (tg) {
-  document.querySelectorAll('.tg').forEach(a=>{a.href='https://t.me/'+tg;a.target='_blank';a.rel='noopener'});
-  document.getElementById('contact').innerHTML = 'Telegram: <span class="nowrap">@' + esc(tg) + '</span>';
+ const num = CONFIG.whatsapp.replace(/\D/g,'');
+ if (num) {
+  const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Сәлеметсіз бе! «Телефонмен монтаж» курсына жазылғым келеді (1 990 ₸).');
+  document.querySelectorAll('.wa').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener'});
  }
+ if (CONFIG.phoneShown) document.getElementById('contact').innerHTML = 'WhatsApp: <span class="nowrap">' + esc(CONFIG.phoneShown) + '</span>';
 }
 </script>
 </body>
