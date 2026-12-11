@@ -50,3 +50,7 @@ python3 render.py  # видео + SRT
 python3 cartoon/align_voice.py   # мәтін ↔ дауыс синхроны -> cartoon/timing.js
 node cartoon/render.js           # видео -> out/cartoon_video.mp4
 ```
+
+---
+# Курс материалдары
+`kurs/` папкасы: дайын видео шаблондары, 9 субтитр стилі (CapCut баптаулары + `subs.py` автоматты құрал) және ИИ құралдарына дайын промпттар. Толығырақ: [kurs/README.md](kurs/README.md).
