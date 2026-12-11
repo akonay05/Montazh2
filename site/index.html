@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Телефонмен монтаж</title>
+<meta name="claude:search" content="Қазақ тіліндегі онлайн-курстың сату беті: телефонмен рилс монтаждауды үйрену, бағасы 1 990 теңге. Бетте курс бағдарламасы, кімге арналғаны, баға, WhatsApp арқылы жазылу қадамдары және сұрақ-жауап бар. Көк және сары түсті, үлкен смартфон суреті бар лендинг.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident, short Kazakh sentences, like a creator talking to followers
+   IDEA: the page behaves like a phone editing app: preview, timeline, subtitle chips
+   PICTURE: a large phone in the hero cutting a reel, timeline clips sliding into place
+   COLOUR and TYPE: steppe-sky blue field, deep ink, sun-gold accent; Montserrat 800 + Inter
+   LAYOUT: full-width bands, hero phone right on desktop, stacked below 600px, sticky buy bar on mobile */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1620);--ink:light-dark(#0b1a26,#eaf4f8);--soft:light-dark(#4a5c69,#a7bccb);
+ --sky:#0aa5c8;--skyd:light-dark(#0786a3,#3cc3e3);--sun:#ffc21a;--band:light-dark(#eef8fb,#10222e);
+ --card:light-dark(#ffffff,#132a38);--line:light-dark(#d5e8ef,#1f3d4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.2vw,44px);font-weight:800;margin-bottom:28px}
+h3{font-size:19px;font-weight:800;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--band)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
+ background:var(--sun);color:#0b1a26;font:800 17px Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;
+ box-shadow:0 6px 0 #d99c00;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--skyd);outline-offset:3px}
+.nowrap{white-space:nowrap}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{font:900 18px Montserrat,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:34px;border-radius:6px;border:3px solid var(--sky);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;left:4px;right:4px;top:9px;height:9px;background:var(--sun);border-radius:2px}
+nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;color:var(--soft)}nav a:hover{color:var(--ink)}
+header .btn{min-height:44px;font-size:15px;padding:0 18px;box-shadow:0 4px 0 #d99c00}
+/* hero */
+.hero{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-260px;top:-300px;
+ background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;position:relative}
+.tag{display:inline-block;background:rgba(11,26,38,.22);padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:900;margin-bottom:20px}
+.hero h1 span{background:var(--sun);color:#0b1a26;padding:0 .15em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .lead{font-size:18px;max-width:34em;margin-bottom:30px;opacity:.95}
+.hero small{display:block;margin-top:16px;font-size:14px;opacity:.9}
+/* phone picture */
+.phone{width:min(300px,78vw);aspect-ratio:9/18.5;margin:0 auto;border-radius:44px;background:#0b1a26;padding:12px;
+ box-shadow:0 40px 60px -20px rgba(5,30,45,.6),inset 0 0 0 2px rgba(255,255,255,.18);transform:rotate(4deg);position:relative}
+.scr{height:100%;border-radius:34px;overflow:hidden;background:#13232f;display:grid;grid-template-rows:1fr auto}
+.prev{position:relative;background:linear-gradient(160deg,#2b6f8a,#173b4d 60%,#0f2a38);overflow:hidden}
+.prev .sun{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#ffd65a,#ff9f1a);top:16%;left:50%;translate:-50% 0;filter:blur(.5px)}
+.prev .hill{position:absolute;left:-10%;right:-10%;bottom:-8%;height:46%;background:#0d3a2f;border-radius:50% 50% 0 0}
+.prev .hill.b{bottom:-18%;left:20%;background:#0a2d25}
+.prev .who{position:absolute;bottom:0;left:50%;translate:-50% 0;width:120px;height:150px}
+.sub{position:absolute;left:12px;right:12px;bottom:44%;text-align:center;font:800 17px Montserrat,sans-serif;color:#fff;text-shadow:0 2px 6px #000}
+.sub b{background:var(--sun);color:#0b1a26;padding:0 4px;border-radius:4px}
+.rec{position:absolute;top:14px;left:14px;font:600 11px Inter;color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px}
+.tl{padding:10px 10px 16px;background:#0b1a26;display:grid;gap:6px}
+.trk{display:flex;gap:3px;height:22px}
+.trk span{border-radius:4px;animation:slide 3.2s ease-in-out infinite alternate}
+.trk.v span{background:#3cc3e3}.trk.t span{background:var(--sun);height:14px;align-self:center}.trk.a span{background:#8a6cff;height:12px;align-self:center;opacity:.8}
+.head{position:absolute;bottom:16px;top:auto;height:70px;width:2px;background:#fff;left:42%;animation:play 6s linear infinite}
+@keyframes slide{from{transform:translateX(-6px)}to{transform:translateX(0)}}
+@keyframes play{from{left:12%}to{left:88%}}
+.chip{position:absolute;background:#fff;color:#0b1a26;font:700 13px Inter;padding:8px 12px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
+.chip.c1{left:-14%;top:22%;transform:rotate(-6deg)}.chip.c2{right:-12%;top:52%;transform:rotate(5deg)}
+.chip em{font-style:normal;color:var(--skyd)}
+/* grids */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card p{color:var(--soft);margin-top:8px}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--sky);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cmp .card{padding:30px}
+.cmp .big{font-size:clamp(32px,4.4vw,48px);font-weight:900;margin:10px 0}
+.cmp .win{background:var(--sun);color:#0b1a26;border-color:var(--sun)}.cmp .win p{color:#3d3000}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps .card{position:relative;padding-top:62px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:24px;width:34px;height:34px;border-radius:50%;
+ background:var(--sun);color:#0b1a26;font:900 17px Montserrat;display:grid;place-items:center}
+/* program */
+.prog{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:l}
+.prog li{counter-increment:l;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.prog li::before{content:counter(l);font:900 28px/1 Montserrat;color:var(--skyd);width:1.4em}
+.prog p{color:var(--soft);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.list li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.bonus{margin-top:22px;background:var(--sun);color:#0b1a26;border-radius:18px;padding:18px 22px}
+.bonus h3{margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{background:var(--card);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:600}
+/* author */
+.author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.ava{width:120px;height:120px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font:900 44px Montserrat;color:#fff;border:5px solid var(--sun)}
+/* price */
+.price{background:#0b1a26;color:#fff}
+.pbox{max-width:620px;margin:0 auto;text-align:center}
+.pbox h2{color:#fff}
+.amount{font:900 clamp(64px,11vw,112px)/1 Montserrat;color:var(--sun);margin:8px 0 6px;white-space:nowrap}
+.pbox .sm{opacity:.8}
+.pbox .btn{margin:28px 0 10px;width:100%;max-width:420px;font-size:19px;min-height:60px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;text-align:left}
+.how div{background:rgba(255,255,255,.07);border-radius:14px;padding:14px}
+.how b{display:block;color:var(--sun);font-family:Montserrat}
+.contact{margin-top:18px;font-size:14px;opacity:.75}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;font:700 18px Montserrat,sans-serif;padding:16px 40px 16px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:10px;font:400 30px Inter;color:var(--skyd);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 0 18px;max-width:60em}
+.final{background:var(--sun);color:#0b1a26;text-align:center}
+.final h2{margin-bottom:22px}
+.final .btn{background:#0b1a26;color:#fff;box-shadow:0 6px 0 #000}
+footer{padding:28px max(5vw,16px) 96px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center}
+.sticky{display:none}
+@media(max-width:860px){
+ .hero .in,.two,.author{grid-template-columns:minmax(0,1fr)}
+ .steps,.how{grid-template-columns:minmax(0,1fr)}
+ nav{display:none}header .btn{margin-left:auto}
+ .phone{margin-top:10px}
+}
+@media(max-width:600px){
+ .cmp{grid-template-columns:minmax(0,1fr)}
+ header .btn{display:none}
+ .chip.c1{left:-4%}.chip.c2{right:-4%}
+ .ava{width:90px;height:90px;font-size:34px}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}
+ .sticky .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+ <a class="logo" href="#top"><i></i>Телефонмен монтаж</a>
+ <nav><a href="#program">Бағдарлама</a><a href="#price">Баға</a><a href="#faq">Сұрақтар</a></nav>
+ <a class="btn" href="#price">Жазылу · <span class="nowrap">1 990 ₸</span></a>
+</div></header>
+
+<section class="band hero" id="top"><div class="in">
+ <div>
+  <span class="tag">Қазақша курс · тек смартфон керек</span>
+  <h1>Рилсті <span>телефоныңмен</span> бір кеште монтаждауды үйрен</h1>
+  <p class="lead">Компьютер, қымбат бағдарлама, монтажер керек емес. Тегін қосымша мен ИИ-құралдар арқылы видеоны кесесің, субтитр қосасың, музыка саласың — бәрі қолыңдағы телефонда, қазақ тілінде, қадам-қадаммен.</p>
+  <a class="btn" href="#price">Курсқа жазылу · <span class="nowrap">1 990 ₸</span></a>
+  <small>Kaspi арқылы төлем · сабақтар бірден ашылады</small>
+ </div>
+ <div aria-hidden="true" style="position:relative">
+  <div class="phone"><div class="scr">
+   <div class="prev">
+    <div class="sun"></div><div class="hill"></div><div class="hill b"></div>
+    <svg class="who" viewBox="0 0 120 150"><circle cx="60" cy="48" r="26" fill="#f0c9a0"/><path d="M34 44c0-20 12-30 26-30s27 9 27 28c-8-8-20-12-53 2z" fill="#2a1b14"/><path d="M14 150c0-40 20-62 46-62s46 22 46 62z" fill="#ffc21a"/></svg>
+    <span class="rec">● 00:14</span>
+    <div class="sub">Бүгін <b>3 қадам</b> көрсетемін</div>
+   </div>
+   <div class="tl" style="position:relative">
+    <div class="trk v"><span style="flex:3"></span><span style="flex:2"></span><span style="flex:4"></span><span style="flex:2"></span></div>
+    <div class="trk t"><span style="flex:2"></span><span style="flex:3"></span><span style="flex:2"></span><span style="flex:3"></span></div>
+    <div class="trk a"><span style="flex:1"></span></div>
+    <div class="head"></div>
+   </div>
+  </div></div>
+  <div class="chip c1">✂ Паузалар <em>кесілді</em></div>
+  <div class="chip c2">Субтитр: <em>қазақша</em></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Курста өзің жасайтын видеолар</h2>
+ <div class="grid" id="kinds"></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+ <h2>Ақшаңды санап көр</h2>
+ <div class="cmp">
+  <div class="card"><h3>Монтажер жалдасаң</h3><div class="big nowrap">≈ 100 000 ₸+</div><p>ай сайын, 20–30 рилс үшін. Әр түзету — күту мен қосымша төлем.</p></div>
+  <div class="card win"><h3>Курсты алсаң</h3><div class="big nowrap">1 990 ₸</div><p>бір рет қана. Өзің монтаждайсың — шексіз, кез келген уақытта.</p></div>
+ </div>
+ <p class="note">Монтажер бағасы — нарықтағы шамамен алынған мысал, қала мен деңгейге қарай өзгереді.</p>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Таймлайннан қорықпа: бар болғаны 3 қадам</h2>
+ <div class="steps">
+  <div class="card"><h3>Телефонға түсір</h3><p>Жарық пен дыбысты дұрыс қойып, бір дубльмен сөйлейсің.</p></div>
+  <div class="card"><h3>Қосымшаға сал</h3><p>Паузалар автоматты кесіледі, қазақша субтитр бір батырмамен шығады.</p></div>
+  <div class="card"><h3>Рилс дайын</h3><p>Музыка, хук, обложка — және Instagram мен TikTok-қа жүктейсің.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="program"><div class="in two">
+ <div>
+  <h2>Бағдарлама: 7 сабақ</h2>
+  <ol class="prog" id="prog"></ol>
+ </div>
+ <div>
+  <h2>Курсқа не кіреді</h2>
+  <ul class="list">
+   <li>7 бейнесабақ — телефон экранынан жазылған, қайталап көруге болады</li>
+   <li>Әр сабаққа суретті қысқа конспект</li>
+   <li>Дайын шаблондар мен субтитр стильдері</li>
+   <li>ИИ-құралдарға арналған дайын промпттар</li>
+   <li>Авторға сұрақ қоятын чат — өзім жауап беремін</li>
+  </ul>
+  <div class="bonus"><h3>+ Бонус сыйлық</h3><p>«Рилске 30 хук» — видеоның алғашқы 3 секундына арналған дайын сөйлемдер жинағы.</p></div>
+  <h2 style="margin-top:44px">Бұл курс кімге?</h2>
+  <div class="pills"><span>Блогерлер</span><span>Кәсіпкерлер</span><span>SMM-мамандар</span><span>Сарапшылар</span><span>Аналар мен студенттер</span><span>Жаңадан бастаушылар</span></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Саған не керек</h2>
+ <div class="grid">
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>Смартфон</h3><p>iPhone немесе Android — қарапайым камерасы бар кез келген телефон.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l4 3-4 3z"/></svg></div><h3>Тегін қосымшалар</h3><p>Курстағы негізгі құралдар тегін. Ақылы нұсқа міндетті емес.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Бір кеш</h3><p>Алғашқы дайын рилсіңе дейін 2–3 сағат жеткілікті.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt"><div class="in author">
+ <div class="ava" id="ava"></div>
+ <div>
+  <h2 style="margin-bottom:12px">Курс авторы</h2>
+  <p class="big" id="aname" style="font-size:22px;font-weight:800;margin-bottom:8px"></p>
+  <p style="color:var(--soft);max-width:40em">Күнде өзім телефонмен монтаждайтын жүйені қазақша, қарапайым тілмен, қадам-қадаммен көрсетемін. Ешқандай техникалық білім керек емес.</p>
+ </div>
+</div></section>
+
+<section class="band price" id="price"><div class="pbox">
+ <h2>Бір тариф — бәрі ішінде</h2>
+ <div class="amount">1 990 ₸</div>
+ <p class="sm">Бір рет төлейсің · жасырын төлем жоқ · сабақтар сенде қалады</p>
+ <a class="btn wa" href="#price">WhatsApp арқылы жазылу</a>
+ <div class="how">
+  <div><b>1. Жаз</b>WhatsApp-қа «Курс» деп хабарлама жібер</div>
+  <div><b>2. Төле</b>Kaspi арқылы 1 990 ₸ аудар</div>
+  <div><b>3. Үйрен</b>Сабақтарға сілтеме бірден келеді</div>
+ </div>
+ <p class="contact" id="contact"></p>
+</div></section>
+
+<section class="band" id="faq"><div class="in" style="max-width:860px">
+ <h2>Сұрақтар</h2>
+ <div id="faqs"></div>
+</div></section>
+
+<section class="band final"><div class="in">
+ <h2>Бүгін кешке алғашқы рилсіңді телефонмен жаса</h2>
+ <a class="btn" href="#price">Жазылу · <span class="nowrap">1 990 ₸</span></a>
+</div></section>
+
+<footer>
+ <span id="copy"></span>
+ <a href="#price">Оферта</a>
+ <a href="#price">Құпиялылық саясаты</a>
+</footer>
+
+<div class="sticky"><a class="btn" href="#price">Курсқа жазылу · <span class="nowrap">1 990 ₸</span></a></div>
+
+<script>
+{
+ // ===== Осы жерді өзгертіңіз =====
+ const CONFIG = {
+  author: "Курс авторы",       // атыңыз
+  whatsapp: "",                 // мысалы: 77011234567 (тек сандар)
+  phoneShown: ""                // бетте көрінетін нөмір, мысалы: +7 701 123 45 67
+ };
+ // ================================
+
+ const kinds = [
+  ["Сөйлейтін бас","Камераға сөйлейсің — паузасыз, субтитрмен, ырғақты."],
+  ["Түсірілімсіз видео","Сурет, мәтін және ИИ-дауыс арқылы бет көрсетпей видео."],
+  ["Жарнама рилс","Тауар мен қызметке арналған қысқа, сататын видео."],
+  ["Трендтік монтаж","Музыкаға түсетін ауысулар, эффектілер, жылдам кесулер."]
+ ];
+ const icons = ['<path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/>',
+  '<path d="M3 11l14-6v14L3 13z"/><path d="M7 13v5h3"/>',
+  '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'];
+ document.getElementById('kinds').innerHTML = kinds.map((k,i)=>
+  `<div class="card"><div class="ico"><svg viewBox="0 0 24 24">${icons[i]}</svg></div><h3>${k[0]}</h3><p>${k[1]}</p></div>`).join('');
+
+ const prog = [
+  ["Телефонды дайындау","Камера баптаулары, жарық, дыбыс, штативсіз тұрақты кадр."],
+  ["Монтаж қосымшасымен танысу","Жоба ашу, кесу, жылдамдық, кадр форматы 9:16."],
+  ["Паузалар мен қателерді кесу","Ұзын видеоны 30 секундтық ырғақты рилске айналдыру."],
+  ["Қазақша субтитрлер","Автосубтитр, қателерді түзету, көрікті стильдер."],
+  ["ИИ-құралдар","Фонды өшіру, ИИ-дауыс, суреттен видео жасау, шуды тазарту."],
+  ["Музыка, эффект, түс","Ауысулар, дыбыс деңгейі, түс түзету, тренд аудио."],
+  ["Обложка және жариялау","Хук, обложка, сапаны жоғалтпай экспорттау, Reels/TikTok."]
+ ];
+ document.getElementById('prog').innerHTML = prog.map(p=>`<li><div><h3>${p[0]}</h3><p>${p[1]}</p></div></li>`).join('');
+
+ const faq = [
+  ["Мен ешқашан монтаж жасап көрмедім. Үлгеремін бе?","Иә. Курс нөлден басталады: әр батырманы экраннан көрсетемін. Алғашқы рилсті бір кеште жасайсың."],
+  ["Қандай телефон керек?","Кез келген заманауи iPhone немесе Android. Қымбат модель міндетті емес."],
+  ["Қосымшалар ақылы ма?","Курстағы негізгі құралдар тегін. Кейбір қосымша мүмкіндіктер ақылы болуы мүмкін, бірақ курсты өту үшін олар міндетті емес."],
+  ["Сабақтар қанша уақытқа ашық?","Сабақтарға сілтеме сенде қалады, қалаған уақытта қайталап көре аласың."],
+  ["Төлем қалай жасалады?","WhatsApp-қа жазасың, Kaspi арқылы 1 990 ₸ аударасың, сабақтарға сілтеме бірден келеді."],
+  ["Сұрағым болса ше?","Курс ішінде чат бар — сұрағыңа өзім жауап беремін."]
+ ];
+ document.getElementById('faqs').innerHTML = faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ document.getElementById('aname').textContent = CONFIG.author;
+ document.getElementById('ava').textContent = (CONFIG.author.trim()[0]||'К').toUpperCase();
+ document.getElementById('copy').textContent = '© ' + new Date().getFullYear() + ' Телефонмен монтаж';
+ const num = CONFIG.whatsapp.replace(/\D/g,'');
+ if (num) {
+  const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Сәлеметсіз бе! «Телефонмен монтаж» курсына жазылғым келеді (1 990 ₸).');
+  document.querySelectorAll('.wa').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener'});
+ }
+ if (CONFIG.phoneShown) document.getElementById('contact').innerHTML = 'WhatsApp: <span class="nowrap">' + esc(CONFIG.phoneShown) + '</span>';
+}
+</script>
+</body>
+</html>
