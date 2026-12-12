@@ -119,6 +119,24 @@ th{font:800 13px Montserrat;color:var(--mut)}
 .ok{background:var(--bor);color:#fbeee6;border-radius:18px;padding:24px}
 .ok h2{color:#fff}
 .ok li{color:#f6e6de}
+.sfx{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.sx{background:var(--soft);border-radius:14px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start}
+.sx .ic{grid-row:span 3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 18px Montserrat}
+.sx b{font:800 15px Montserrat}.sx span{font-size:14px;color:var(--mut)}
+.wave{display:flex;gap:2px;align-items:center;height:16px}.wave i{width:3px;border-radius:2px;background:currentColor;opacity:.8}
+.lv{display:grid;gap:8px;margin:14px 0}
+.lv div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font:700 14px Montserrat}
+.lv u{display:block;height:16px;border-radius:99px;text-decoration:none}
+.lv em{font-style:normal;color:var(--mut);font-size:13px}
+.cues{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.cues li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin:0}
+.cues .d{width:12px;height:12px;border-radius:50%;flex:none}
+.cues .tm{font:800 12px Montserrat;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.cues .db{font:700 12px Montserrat;color:var(--mut)}
+.tl .sf{position:relative;height:22px;margin-top:6px;border-radius:6px;background:var(--soft)}
+.tl .sf i{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--bg)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 12px Montserrat;color:var(--mut);margin-top:8px}
+.lg span{display:flex;gap:5px;align-items:center}.lg i{width:10px;height:10px;border-radius:50%}
 footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -129,7 +147,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
  <div class="w">
   <div>
    <h1>«Балаклава на завязках» — монтаж эскизі</h1>
-   <p>Сіздің 30.7 секундтық видеоңыздың нақты кадрлары негізінде жасалды. Дауыс, сөз және ұзақтық өзгермейді: видеоны кеспейміз, тек zoom (punch-in) арқылы ырғақ береміз, үстіне субтитр, свочтар, 2D/3D элементтер және CTA қосамыз.</p>
+   <p>Сіздің 30.7 секундтық видеоңыздың нақты кадрлары негізінде жасалды. Дауыс, сөз және ұзақтық өзгермейді: видеоны кеспейміз, тек zoom (punch-in) арқылы ырғақ береміз, үстіне субтитр, свочтар, 2D/3D элементтер және CTA қосамыз. Экранға шығатын әр стрелка, ✓, чип, своч және өтпе өзінің SFX дыбысымен бірге шығады: барлығы 48 дыбыс кюі, әрқайсысы дауыстан кемінде 8 дБ тыныш.</p>
    <div class="acts">
     <div style="flex:8"><b>00:00–08</b>Хук + өнім</div>
     <div style="flex:7"><b>08–15</b>Байлау</div>
@@ -151,7 +169,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </header>
 
 <nav class="scroll" aria-label="Бөлімдер">
- <a href="#s1">1. Стиль</a><a href="#s2">2. Субтитр</a><a href="#s3">3. 2D/3D</a><a href="#s4">4. Композиция</a><a href="#s5">5. Мағыналық визуал</a><a href="#s6">6. Фон</a><a href="#s7">7. Өтпелер</a><a href="#sb">Storyboard</a><a href="#tbl">Кесте</a>
+ <a href="#s1">1. Стиль</a><a href="#s2">2. Субтитр</a><a href="#s3">3. 2D/3D</a><a href="#s4">4. Композиция</a><a href="#s5">5. Мағыналық визуал</a><a href="#s6">6. Фон</a><a href="#s7">7. Өтпелер</a><a href="#s8">8. SFX</a><a href="#sb">Storyboard</a><a href="#tbl">Кесте</a><a href="#cue">SFX кю-парағы</a>
 </nav>
 
 <main>
@@ -309,14 +327,45 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
  <h2>7. Өтпелер: видео кесілмейді, ауысу zoom арқылы</h2>
  <p>Бастапқы видео үздіксіз, сондықтан «өтпе» деп кадр ішіндегі масштаб/маска өзгерісін айтамыз. Әрқайсысы дыбыспен бірге.</p>
  <div class="g3">
-  <div class="card"><h3>Snap zoom</h3><div class="steps"><span>115%</span><i>→ 4 кадр →</i><span>100%</span></div><p class="cap">00:00 хук · SFX: bass hit + whoosh</p></div>
-  <div class="card"><h3>Punch-in</h3><div class="steps"><span>100%</span><i>→ 0 кадр →</i><span>118–120%</span></div><p class="cap">00:03, 00:10, 00:26 · SFX: soft click</p></div>
-  <div class="card"><h3>Smooth zoom</h3><div class="steps"><span>108%</span><i>→ 2.5 с ease →</i><span>100%</span></div><p class="cap">00:05, 00:12 · SFX жоқ, музыка ғана</p></div>
-  <div class="card"><h3>Whip pan + motion blur</h3><div class="steps"><span>кадр</span><i>→ x +40%, blur 30 →</i><span>кадр</span></div><p class="cap">00:15.2–15.6 сөреге бұрылу · SFX: whoosh</p></div>
-  <div class="card"><h3>Mask / wipe (свочтар)</h3><div class="steps"><span>шар</span><i>→ дөңгелек маска ашылады →</i><span>түс</span></div><p class="cap">00:18, 00:20, 00:21 · SFX: pop ×3</p></div>
-  <div class="card"><h3>Slide-up CTA</h3><div class="steps"><span>y 1920</span><i>→ 0.35 с overshoot →</i><span>y 940</span></div><p class="cap">00:27.5 · SFX: swoosh + shimmer</p></div>
+  <div class="card"><h3>Snap zoom</h3><div class="steps"><span>115%</span><i>→ 4 кадр →</i><span>100%</span></div><p class="cap">00:00 хук · SFX: sub hit + reverse air</p></div>
+  <div class="card"><h3>Punch-in</h3><div class="steps"><span>100%</span><i>→ 0 кадр →</i><span>118–120%</span></div><p class="cap">00:03, 00:10, 00:26 · SFX: soft camera click</p></div>
+  <div class="card"><h3>Smooth zoom</h3><div class="steps"><span>108%</span><i>→ 2.5 с ease →</i><span>100%</span></div><p class="cap">00:05, 00:08, 00:12 · SFX: air whoosh −24 dB</p></div>
+  <div class="card"><h3>Whip pan + motion blur</h3><div class="steps"><span>кадр</span><i>→ x +40%, blur 30 →</i><span>кадр</span></div><p class="cap">00:15.2–15.6 сөреге бұрылу · SFX: fast swish</p></div>
+  <div class="card"><h3>Mask / wipe (свочтар)</h3><div class="steps"><span>шар</span><i>→ дөңгелек маска ашылады →</i><span>түс</span></div><p class="cap">00:17.6–21 · SFX: әр түске marimba нотасы</p></div>
+  <div class="card"><h3>Slide-up CTA</h3><div class="steps"><span>y 1920</span><i>→ 0.35 с overshoot →</i><span>y 940</span></div><p class="cap">00:27.5 · SFX: air whoosh + UI tap</p></div>
  </div>
  <p class="cap">Speed ramp қолданбаймыз: ол сөз ұзақтығын өзгертеді. Сөз 100% сақталады.</p>
+</div></section>
+
+<section id="s8"><div class="w">
+ <h2>8. SFX: әр элементтің өз дыбысы бар, бірақ дауысыңыздан әрқашан тыныш</h2>
+ <p>Барлық дыбыс бір «таза UI / soft fashion» жиынтығынан алынады: жұмсақ, қысқа, металл және «мультик» дыбыстарсыз. Әр элемент түріне бір тұрақты дыбыс бекітіледі, сондықтан көрермен «✓ = ding», «чип = pop» дегенді бірден таниды.</p>
+ <div class="sfx" id="lib"></div>
+ <div class="g2" style="margin-top:26px">
+  <div>
+   <h3>Дыбыс деңгейлері</h3>
+   <div class="lv">
+    <div>Дауыс<u style="width:100%;background:var(--bor)"></u><em>−14 LUFS</em></div>
+    <div>SFX (ең қатты)<u style="width:52%;background:#b08968"></u><em>−18 dBFS шың</em></div>
+    <div>SFX (жай)<u style="width:34%;background:#b08968;opacity:.7"></u><em>−24…−28</em></div>
+    <div>Музыка<u style="width:26%;background:#8b6f5a"></u><em>−26 LUFS</em></div>
+    <div>Музыка (сөз кезінде)<u style="width:16%;background:#8b6f5a;opacity:.6"></u><em>−32 (ducking)</em></div>
+   </div>
+   <p class="cap">Жолақ ұзындығы — шамамен қаттылық. Дауыс әрқашан ең жоғары деңгейде.</p>
+  </div>
+  <div>
+   <h3>Дауысты басып кетпеу ережелері</h3>
+   <ul>
+    <li>Әр SFX шыңы дауыс шыңынан кемінде 8 дБ төмен.</li>
+    <li>Барлық SFX-ке 150 Гц-тен төмен жиілікті кесу (тек хуктағы sub hit-тен басқа). Сөзбен қабаттасса, 2–4 кГц −3 дБ: дауыстың анықтығы сақталады.</li>
+    <li>Екі SFX арасы кемінде 120 мс. Жақынырақ болса, бір дыбысқа біріктіріледі.</li>
+    <li>Дыбыс элементтің «соққы» кадрымен бірге шығады (pop масштабтың шыңында, ✓ сызылып біткенде), бастапқы ауасы 1–2 кадр бұрын басталады.</li>
+    <li>Сол жақтағы чиптер L 20%, оң жақтағылар R 20% панорамада, өтпелер ортада.</li>
+    <li>Бірдей дыбыс қатарынан қайталанса, әр келесісі +1…+2 жартытон жоғары («✓ қыспайды» → «✓ қышпайды»): жалықтырмайды.</li>
+    <li>Музыка дауыс кезінде −6 дБ ducking, 0.7 с fade-out соңында.</li>
+   </ul>
+  </div>
+ </div>
 </div></section>
 
 <section id="sb"><div class="w">
@@ -324,6 +373,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
  <div class="tl">
   <div class="row" id="tlrow"></div>
   <div class="ax"><span style="flex:8">0</span><span style="flex:7">8</span><span style="flex:11">15</span><span style="flex:4.7">26</span><span>30.7</span></div>
+  <div class="sf" id="tlsfx" aria-label="SFX белгілері"></div>
+  <div class="lg" id="tllg"></div>
  </div>
  <div class="tg"><button id="zt" type="button" aria-pressed="false">Reels интерфейс аймақтарын жасыру</button></div>
  <div class="sb" id="sbl"></div>
@@ -331,7 +382,13 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 
 <section id="tbl"><div class="w">
  <h2>Жиынтық кесте</h2>
- <div class="scroll"><table class="stack" id="sum"><thead><tr><th>Уақыт</th><th>Сөз</th><th>Кадр</th><th>Мәтін</th><th>2D/3D</th><th>Өтпе / SFX</th></tr></thead><tbody></tbody></table></div>
+ <div class="scroll"><table class="stack" id="sum"><thead><tr><th>Уақыт</th><th>Сөз</th><th>Кадр</th><th>Мәтін</th><th>2D/3D</th><th>Өтпе</th><th>SFX</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="cue"><div class="w">
+ <h2>SFX кю-парағы: 00:00–00:30.7</h2>
+ <p>Монтаж кезінде дыбыстар дәл осы уақыттарға қойылады.</p>
+ <div class="scroll"><table class="stack" id="cuet"><thead><tr><th>Уақыт</th><th>Элемент</th><th>SFX</th><th>Деңгей</th><th>Ұзақтығы</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section><div class="w">
@@ -340,6 +397,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
   <ul>
    <li>Эскизді мақұлдасаңыз немесе түзетулер жазсаңыз (шрифт, түстер, элементтер саны, музыка), видеоны дәл осы жоспармен монтаждаймын.</li>
    <li>Дауыс: шуды тазалау + деңгейлеу. Сөз бен ұзақтық (30.7 с) өзгермейді.</li>
+   <li>Әр графикалық элемент пен өтпе өз SFX дыбысымен шығады, барлығы дауыстан тыныш.</li>
    <li>Нәтиже: 1080×1920 MP4, 30 fps, Reels/TikTok/Shorts үшін.</li>
   </ul>
  </div>
@@ -365,12 +423,50 @@ const S=[
 {t:'00:22.5–26.0',a:22.5,b:26,img:'f023_5',say:'…кез келген өздеріңіздің образдарыңызға сәйкестендіріп, кие аласыздар қыздар.',pos:'110→100% баяу zoom-out, ортада, пакеттер төменгі оң жақта.',txt:'Субтитр 2 бөлікпен: «кез келген <span class="k">образыңызға</span>» → «сәйкестендіріп кие аласыздар».',el:'Барлық свочтар бір қатарға жиналып, «образға сай ✦» тегі.',tr:'Smooth zoom-out · soft click',ov:`<div class="swrow">${['#d9c3a5','#8b6f5a','#8e8f92','#ffffff','#6e1423'].map(c=>`<div class="sw" style="width:9cqw;height:9cqw;background:${c}"></div>`).join('')}</div><div class="tag" style="left:6%;top:25%">образға сай ✦</div><div class="sub">кез келген <span class="k">образыңызға</span> сәйкестендіріп</div>`},
 {t:'00:26.0–30.7',a:26,b:30.7,img:'f029_6',say:'Давайте заказ беру үшін жекеге өтіңіздер.',pos:'26.0: punch-in 118% бетке. 27.5: 100%, крем CTA карта төменнен шығады, бет жоғарыда көрініп тұрады.',txt:'Субтитр: «заказ беру үшін <span class="k">жекеге</span> өтіңіздер». CTA карта: «Тапсырыс — жекеге» + «Direct ➜», x 130–900, y 940–1320.',el:'Батырма пульсирлейді, саусақ «тап» анимациясы, қағаз ұшақ иконкасы. Light leak қайта қосылады.',tr:'Punch-in → slide-up 0.35 с overshoot · swoosh + shimmer',ov:`<div class="cta"><b>Тапсырыс —<br>жекеге</b><span class="pulse">Direct ➜</span></div><div class="sub">заказ беру үшін <span class="k">жекеге</span> өтіңіздер</div>`}
 ];
+const K={
+hit:{n:'Sub hit + reverse air',c:'#6e1423',i:'◆',use:'Хуктағы snap zoom және жазудың құлап түсуі',db:-18,len:'0.40 с',q:'impact, bass hit'},
+whoosh:{n:'Air whoosh (қысқа)',c:'#8b6f5a',i:'≈',use:'Zoom-out, тегтің ұшуы, CTA шығуы',db:-24,len:'0.30 с',q:'whoosh soft'},
+whip:{n:'Fast swish',c:'#4a3a33',i:'»',use:'Whip pan, сөреге бұрылу',db:-20,len:'0.30 с',q:'swish, transition'},
+click:{n:'Soft camera click',c:'#2a1e1a',i:'◎',use:'Әр punch-in (жақындату)',db:-22,len:'0.08 с',q:'camera click, shutter'},
+arrow:{n:'Marker swipe',c:'#a0522d',i:'➚',use:'Стрелка мен траектория сызығы салынғанда',db:-26,len:'0.30 с',q:'swipe, scribble'},
+pop:{n:'UI bubble pop',c:'#c0392b',i:'●',use:'Чип, тег, кілтсөз пилюлясы',db:-24,len:'0.10 с',q:'pop, bubble'},
+check:{n:'Success ding (2 нота)',c:'#2e7d5b',i:'✓',use:'Әр ✓ чек-марк',db:-24,len:'0.30 с',q:'ding, success, correct'},
+swatch:{n:'Marimba нотасы',c:'#b08968',i:'♪',use:'Түс шарлары. Әр түстің өз нотасы: беж C5, мокко D5, сұр E5, қара A4, ақ G5, бордовый C4',db:-25,len:'0.30 с',q:'marimba, kalimba'},
+glass:{n:'Glass tap',c:'#5b8fa8',i:'◇',use:'Шыны (glass) тегтер',db:-25,len:'0.15 с',q:'glass tap, ting'},
+sparkle:{n:'Soft shimmer',c:'#d4a017',i:'✦',use:'3D элемент, жарқырау, қауырсын',db:-28,len:'0.60 с',q:'shimmer, sparkle, magic'},
+stamp:{n:'Stamp thud + click',c:'#6e1423',i:'▣',use:'«И ВСЁ ✓» мөрі',db:-20,len:'0.20 с',q:'stamp, thud'},
+tap:{n:'UI tap + notify',c:'#9c2a3e',i:'☝',use:'CTA батырма, саусақ тап',db:-22,len:'0.25 с',q:'tap, notification'}
+};
+const X=[
+[[0,'Snap zoom + «балаклава» құлап түседі','hit'],[.35,'«на завязках» жолы','pop'],[.55,'Нүктелі стрелка баудың ұшына','arrow'],[.85,'«бау ✦» тегі','pop']],
+[[1.25,'Хук жазуы тегке ұшады','whoosh'],[1.55,'3D ♡ жүрек','sparkle'],[1.8,'«хиджабты аруларға» пилюля','pop']],
+[[3,'Punch-in 120%','click'],[3.25,'«бау 1» тег + сызық','pop'],[3.45,'«бау 2» тег + сызық','pop',1],[3.9,'Бау бойымен shine','sparkle'],[4.25,'«балаклава на завязках» пилюля','pop']],
+[[5,'Zoom-out 120→105%','whoosh'],[5.3,'✓ удобно чипі','check']],
+[[6.5,'✓ қыспайды','check'],[6.75,'3D бұлт','sparkle'],[7.15,'✓ қышпайды','check',2]],
+[[8,'Zoom-out 100%','whoosh'],[8.3,'Траектория «1 → 2» сызылады','arrow'],[8.85,'«1 → 2» тегі','pop'],[9.2,'«байлап» пилюля','pop',1]],
+[[10,'Punch-in 112%','click'],[10.5,'Түйін сақинасы','sparkle'],[11.3,'«И ВСЁ ✓» мөрі','stamp']],
+[[12,'Smooth zoom-out','whoosh'],[12.3,'«☀ жазға» шыны тег','glass'],[12.75,'«күнделікті» шыны тег','glass',2],[14.1,'«жеп-жеңіл» көтеріледі + қауырсындар','sparkle']],
+[[15.2,'Whip pan (бұрылыс)','whip'],[15.8,'5 түстік нүкте қатары (арпеджио)','swatch'],[16.6,'«расцветкалары» пилюля','pop']],
+[[17.6,'Своч: беж (C5)','swatch'],[17.8,'Своч: мокко (D5)','swatch'],[18,'Своч: сұр (E5)','swatch'],[18.2,'Своч: қара (A4)','swatch'],[18.7,'«базовый» пилюля','pop']],
+[[19.6,'Ақ шар үлкейеді (G5) + жарқырау','swatch'],[20.1,'«ақ» пилюля','pop']],
+[[20.9,'Бордовый шар (C4) + виньетка','swatch'],[21.4,'«бордовый» пилюля','pop']],
+[[22.6,'Свочтар бір қатарға жиналады','whoosh'],[23.1,'«образға сай ✦» тегі','pop'],[23.6,'«образыңызға» пилюля','pop',1]],
+[[26,'Punch-in 118%','click'],[27.5,'CTA карта төменнен шығады','whoosh'],[27.85,'«Direct ➜» батырма','tap'],[28.9,'Саусақ тап + пульс','tap'],[29.6,'Қағаз ұшақ ұшып кетеді','whoosh']]
+];
+const fm=t=>'00:'+(t<10?'0':'')+t.toFixed(2);
+const pit=p=>p?` (+${p} жартытон)`:'';
 const cols=['#6e1423','#8b6f5a','#b08968','#4a3a33'];
 const act=a=>a<8?0:a<15?1:a<26?2:3;
 document.getElementById('tlrow').innerHTML=S.map((s,i)=>`<div style="flex:${s.b-s.a};background:${cols[act(s.a)]}" title="${s.t}">${i+1}</div>`).join('');
-document.getElementById('sbl').innerHTML=S.map((s,i)=>`<article class="shot"><div class="ph" style="background-image:url(img/${s.img}.jpg)"><div class="ui"><i class="t"></i><i class="b"></i><i class="r"></i></div>${s.ov}<div class="tc">${s.t.split('–')[0]}</div></div><div><h3><span class="t">${s.t}</span> Кадр ${i+1}</h3><p class="say">«${s.say}»</p><dl><dt>Кадрдағы орын</dt><dd>${s.pos}</dd><dt>Мәтін / субтитр</dt><dd>${s.txt}</dd><dt>2D / 3D</dt><dd>${s.el}</dd><dt>Өтпе / SFX</dt><dd>${s.tr}</dd></dl></div></article>`).join('');
+document.getElementById('sbl').innerHTML=S.map((s,i)=>`<article class="shot"><div class="ph" style="background-image:url(img/${s.img}.jpg)"><div class="ui"><i class="t"></i><i class="b"></i><i class="r"></i></div>${s.ov}<div class="tc">${s.t.split('–')[0]}</div></div><div><h3><span class="t">${s.t}</span> Кадр ${i+1}</h3><p class="say">«${s.say}»</p><dl><dt>Кадрдағы орын</dt><dd>${s.pos}</dd><dt>Мәтін / субтитр</dt><dd>${s.txt}</dd><dt>2D / 3D</dt><dd>${s.el}</dd><dt>Өтпе</dt><dd>${s.tr.split(' · ')[0]}</dd><dt>SFX</dt><dd><ul class="cues">${X[i].map(([t,e,k,p])=>`<li><span class="d" style="background:${K[k].c}"></span><span class="tm">${fm(t)}</span>${e} → <b>${K[k].n}</b>${pit(p)} <span class="db">${K[k].db} dB</span></li>`).join('')}</ul></dd></dl></div></article>`).join('');
 const strip=h=>h.replace(/<[^>]+>/g,'');
-document.querySelector('#sum tbody').innerHTML=S.map(s=>`<tr><td>${s.t}</td><td>${s.say}</td><td>${s.pos}</td><td>${strip(s.txt)}</td><td>${s.el}</td><td>${s.tr}</td></tr>`).join('');
+document.querySelector('#sum tbody').innerHTML=S.map(s=>`<tr><td>${s.t}</td><td>${s.say}</td><td>${s.pos}</td><td>${strip(s.txt)}</td><td>${s.el}</td><td>${s.tr.split(' · ')[0]}</td><td>${X[S.indexOf(s)].map(([t,e,k])=>fm(t)+' '+K[k].n).join('; ')}</td></tr>`).join('');
+const all=X.flat();
+document.getElementById('cuet').querySelector('tbody').innerHTML=all.map(([t,e,k,p])=>`<tr><td>${fm(t)}</td><td>${e}</td><td>${K[k].n}${pit(p)}</td><td>${K[k].db} dB</td><td>${K[k].len}</td></tr>`).join('');
+document.getElementById('tlsfx').innerHTML=all.map(([t,e,k])=>`<i style="left:${(t/30.7*100).toFixed(2)}%;background:${K[k].c}" title="${fm(t)} ${e}"></i>`).join('');
+document.getElementById('tllg').innerHTML=Object.values(K).map(v=>`<span><i style="background:${v.c}"></i>${v.n}</span>`).join('');
+const wv=()=>Array.from({length:12},(_,j)=>`<i style="height:${4+Math.round(12*Math.abs(Math.sin(j*1.7)))}px"></i>`).join('');
+document.getElementById('lib').innerHTML=Object.values(K).map(v=>`<div class="sx"><div class="ic" style="background:${v.c}">${v.i}</div><b>${v.n}</b><span>${v.use}</span><span><span class="wave" style="color:${v.c}">${wv()}</span>${v.db} dB · ${v.len} · CapCut іздеу: «${v.q}»</span></div>`).join('');
 const zt=document.getElementById('zt'),sb=document.getElementById('sbl');
 zt.addEventListener('click',()=>{const on=sb.classList.toggle('hidezones');zt.setAttribute('aria-pressed',on);zt.textContent=on?'Reels интерфейс аймақтарын көрсету':'Reels интерфейс аймақтарын жасыру'});
 }
