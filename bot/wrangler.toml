@@ -13,3 +13,6 @@ database_id = "REPLACE_WITH_D1_DATABASE_ID"
 [vars]
 # Курсқа кіру сілтемесі (жабық Telegram-арна). Панельден де өзгертуге болады.
 COURSE_LINK = ""
+# Kaspi деректемелері (оқушыға тіркелгеннен кейін көрсетіледі)
+KASPI_DETAILS = ""
+PRICE = "1 990 ₸"
