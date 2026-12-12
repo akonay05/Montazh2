@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Монтаж курсы материалдары</title>
+<meta name="claude:search" content="Қазақ тіліндегі видео монтаж курсына арналған анықтамалық бет: Reels пен TikTok видеоларының 7 дайын шаблоны, 9 субтитр стилі және ИИ құралдарына дайын промпттар. Жоғарыда телефон экранында субтитр стильдерін ауыстырып көруге болады, әр промптты бір батырмамен көшіруге болады. Video editing course handout, subtitle style guide, AI prompt library.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;600&family=Bad+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110e);--ink:light-dark(#1d1410,#f4ebe6);--mute:light-dark(#6b5a52,#b8a69c);--line:light-dark(#ecdcd3,#3a2a23);--tint:light-dark(#fbeee7,#22180f);--acc:light-dark(#c9381f,#ff7a5c);--hero:#b8452a;--code:light-dark(#f7f1ed,#0f0b09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900;margin:0 0 18px}
+.sec>.wrap>h2.t{font-size:clamp(30px,4vw,44px);font-weight:900;margin:0 0 6px}
+h2{font-size:24px;font-weight:800;margin:44px 0 12px}
+h3{font-size:19px;font-weight:700;margin:30px 0 10px}
+p,li{max-width:72ch}
+a{color:var(--acc)}
+code{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;background:var(--tint)}
+blockquote{margin:14px 0;padding:12px 16px;background:var(--tint);border-radius:10px;color:var(--ink)}
+ul,ol{padding-left:22px}li{margin:4px 0}li.sub{margin-left:18px;list-style:circle}
+li.chk{list-style:none;position:relative}li.chk::before{content:"";position:absolute;left:-22px;top:5px;width:14px;height:14px;border:2px solid var(--acc);border-radius:3px}
+.code{position:relative;margin:12px 0 18px}
+.code pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px;padding-top:44px}
+.code pre code{background:none;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.copy{position:absolute;top:8px;right:8px;font:600 14px Inter,sans-serif;min-height:32px;padding:4px 14px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.copy:focus-visible,.chip:focus-visible,nav a:focus-visible{outline:3px solid #ffd65c;outline-offset:2px}
+/* hero */
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p{font-size:18px;color:#ffe6dc;margin:0 0 22px}
+.hero ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hero li a{display:flex;gap:14px;align-items:baseline;color:#fff;text-decoration:none;padding:12px 16px;background:rgba(0,0,0,.16);border-radius:12px;min-height:44px}
+.hero li b{font:800 26px Montserrat,sans-serif;color:#ffd65c;flex:none;width:44px}
+.hero li span{font-size:15px;color:#ffe6dc}.hero li strong{display:block;font:700 18px Montserrat,sans-serif;color:#fff}
+.stage{display:grid;justify-items:center;gap:14px}
+.phone{width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;padding:10px;background:#1b1210;box-shadow:0 30px 60px -20px rgba(40,10,0,.6),inset 0 0 0 2px #3b2a24}
+.scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;container-type:inline-size;background:radial-gradient(60% 40% at 70% 62%,#f0a46a 0,transparent 70%),linear-gradient(170deg,#1b2a4a 0,#5a3a4a 45%,#c77b4a 100%)}
+.scr::before{content:"";position:absolute;left:50%;top:2.2cqw;width:28cqw;height:6cqw;margin-left:-14cqw;border-radius:9cqw;background:#1b1210}
+.ui{position:absolute;right:4cqw;bottom:22cqw;display:grid;gap:6cqw}.ui i{display:block;width:8cqw;height:8cqw;border-radius:50%;background:rgba(255,255,255,.75)}
+.safe{position:absolute;left:0;right:0;top:0;height:13%;background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 4px,transparent 4px 8px)}
+.safe.b{top:auto;bottom:0;height:19.8%}
+.sub{position:absolute;left:6cqw;right:15cqw;text-align:center;paint-order:stroke fill;line-height:1.15;color:#fff}
+.sub .w{transition:color .12s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px}
+.chip{font:700 15px Montserrat,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:var(--hero);border-color:#fff}
+.cap{font-size:15px;color:#ffe6dc;text-align:center;max-width:420px;min-height:3.2em;margin:0}
+.s-Classic{bottom:19.8%;font:600 7.8cqw Montserrat;-webkit-text-stroke:.75cqw #000;text-shadow:.25cqw .25cqw 0 rgba(0,0,0,.5)}.s-Classic .on{color:#ffd65c}
+.s-Reels{bottom:37.5%;font:900 10.9cqw Montserrat;text-transform:uppercase;-webkit-text-stroke:1.5cqw #000}.s-Reels .on{color:#ffd65c;display:inline-block;transform:scale(1.08)}
+.s-Karaoke{bottom:22%;font:800 8.9cqw Montserrat;-webkit-text-stroke:.95cqw #000;text-shadow:.25cqw .25cqw 0 rgba(0,0,0,.5)}.s-Karaoke .on,.s-Karaoke .past{color:#ffd65c}
+.s-Emotional{bottom:22%;font:400 11.1cqw "Bad Script",cursive;text-shadow:0 0 2cqw rgba(0,0,0,.7),0 0 .6cqw rgba(0,0,0,.6)}.s-Emotional .on{color:#ffd65c}
+.s-Plate{bottom:20%;font:600 6.7cqw Montserrat;color:#000;line-height:1.5}.s-Plate .t,.s-News .t{background:#fff;padding:.6cqw 1.8cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone}.s-Plate .on{color:#1e6ad0}
+.s-News{bottom:20%;font:800 7cqw Montserrat;color:#000;text-transform:uppercase;line-height:1.5}.s-News .t{background:#ffd200}.s-News .on{color:#d21e1e}
+.s-Cinema{bottom:12.5%;font:600 5.6cqw Montserrat;text-shadow:.2cqw .2cqw .3cqw rgba(0,0,0,.6)}.s-Cinema .on{color:#ffd65c}
+.s-Neon{bottom:33%;font:800 9.6cqw Montserrat;text-transform:uppercase;text-shadow:0 0 1cqw #ff2d95,0 0 2.4cqw #ff2d95,0 0 .3cqw #ff2d95}.s-Neon .on{color:#00ffff}
+.s-Hook{top:13.5%;font:900 11.5cqw Montserrat;text-transform:uppercase;-webkit-text-stroke:1.5cqw #000;text-shadow:.3cqw .3cqw 0 rgba(0,0,0,.5)}.s-Hook .on{color:#ffd65c}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{font:700 15px Montserrat,sans-serif;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:10px;white-space:nowrap}
+nav a:hover{background:var(--tint)}
+.sec:nth-of-type(even){background:var(--tint)}
+.sec:nth-of-type(even) .code pre,.sec:nth-of-type(even) th{background:var(--bg)}
+.lede{font-size:18px;color:var(--mute);margin:0 0 8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .w{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Монтаж курсы: шаблондар, субтитрлер, промпттар</h1>
+   <p>Reels, TikTok және Shorts видеоларына арналған дайын материалдар. Шаблонды таңдаңыз, субтитр стилін қойыңыз, ИИ промптын көшіріп, өз тақырыбыңызды жазыңыз.</p>
+   <ul>
+    <li><a href="#shablon"><b>7</b><span><strong>Видео шаблоны</strong>тайминг, сценарий үлгісі, монтаж ережесі</span></a></li>
+    <li><a href="#subtitr"><b>9</b><span><strong>Субтитр стилі</strong>CapCut баптаулары және 10 ереже</span></a></li>
+    <li><a href="#prompt"><b>25+</b><span><strong>ИИ промпты</strong>сценарий, дауыс, сурет, видео, музыка</span></a></li>
+   </ul>
+  </div>
+  <div class="stage">
+   <div class="phone" aria-label="Субтитр стилінің превьюі"><div class="scr">
+    <div class="safe"></div><div class="safe b"></div>
+    <div class="ui"><i></i><i></i><i></i></div>
+    <div class="sub s-Classic" id="sub"></div>
+   </div></div>
+   <div class="chips" id="chips" role="group" aria-label="Субтитр стилі"></div>
+   <p class="cap" id="cap"></p>
+  </div>
+ </div>
+</header>
+<nav><div class="scroll"><a href="#shablon">Шаблондар</a><a href="#subtitr">Субтитр стильдері</a><a href="#prompt">ИИ промпттары</a></div></nav>
+<main>
+<section class="sec band" id="shablon"><div class="wrap">
+<h2 class="t">Дайын шаблондар</h2>
+<p class="lede">Барлық шаблон 9:16, 1080×1920, 30 fps, ұзақтығы 15–90 секунд.</p>
+<p>Барлық шаблон: <strong>9:16, 1080×1920, 30 fps</strong>, ұзақтығы 15–90 с. Әр шаблонда — құрылым (тайминг), сценарий үлгісі, монтаж ережесі және ұсынылған субтитр стилі (<code>02-subtitr-stilderi.md</code>).</p>
+<h2>Әмбебап формула: ХУК → ТАРТУ → МӘН → CTA</h2>
+<div class="scroll"><table class=""><thead><tr><th>Бөлік</th><th>Уақыт</th><th>Не болады</th></tr></thead><tbody><tr><td><strong>Хук</strong></td><td>0–3 с</td><td>Сұрақ / шок факт / қарама-қайшылық. Экранның жоғарғы жағында үлкен мәтін (Hook стилі).</td></tr><tr><td><strong>Тарту</strong></td><td>3–10 с</td><td>«Неге?» дегенге жауап беруді уәде ету, мәселені суреттеу.</td></tr><tr><td><strong>Мән</strong></td><td>10–(соңы-5) с</td><td>Негізгі мазмұн. Әр 2–3 секунд сайын кадр ауысады (кесу, zoom, B-roll).</td></tr><tr><td><strong>CTA</strong></td><td>соңғы 3–5 с</td><td>Бір ғана әрекет: «Пікірге жаз 👇», «Сақтап қой», «Анаңа жібер».</td></tr></tbody></table></div>
+<h2>Шаблон 1. «Эмоциялық әңгіме» (осы реподағы «Ал сен ше?» видеосы)</h2>
+<ul><li class=""><strong>Ұзақтығы:</strong> 60–110 с · <strong>Субтитр:</strong> Emotional + Hook · <strong>Музыка:</strong> баяу пианино, дауыстан −18 dB</li><li class=""><strong>Құрылым:</strong></li><li class="sub">0–7 с — Хук: «[Бәрі X-ке қуанды...] / [ал Y ше?]» (2 жол, 2-жол сары)</li><li class="sub">7–20 с — Таныс сахна (бәрі көрген жағдай)</li><li class="sub">20–45 с — Бұрылыс: көрінбейтін адамның сезімі</li><li class="sub">45–80 с — Терең мән, ауыр сөздер (қызғылт түспен)</li><li class="sub">80–100 с — Шешім / жылы сөз (сары түспен)</li><li class="sub">Соңғы кадр — ұран: «Анаға қамқор бол!» + сұрақ 👇</li><li class=""><strong>Сценарий үлгісі:</strong></li></ul>
+<p>  &gt; [Таныс сәт сипаттамасы]... Бәрі [кімге/неге] қуанады.   &gt; <strong>Ал сен ше?..</strong>   &gt; [Кейіпкердің ешкім көрмейтін еңбегі/ауыртпалығы]. Ешкім [не байқамайды].   &gt; Көпшілік [қате түсінік] деп ойлайды. Жоқ, [шындық].   &gt; [Кейіпкерге] [қымбат нәрсе] емес, [қарапайым жылулық] керек.   &gt; Ал сіз [ұқсас жағдайды] бастан өткердіңіз бе? 👇</p>
+<ul><li class=""><strong>Монтаж:</strong> кадр 4–8 с, баяу push-in (100→108%), түс температурасы мазмұнға қарай (қуаныш — жылы, мұң — суық көк).</li></ul>
+<h2>Шаблон 2. «3 кеңес / Топ-5» (пайдалы контент)</h2>
+<ul><li class=""><strong>Ұзақтығы:</strong> 30–45 с · <strong>Субтитр:</strong> Reels (highlight) · <strong>Музыка:</strong> ырғақты, бит бойынша кесу</li><li class="">0–2 с — «[Мақсатқа] жетудің 3 жолы — 3-сі бәрін өзгертеді»</li><li class="">2–4 с — «Сақтап қой, кейін керек болады»</li><li class="">4–34 с — Әр кеңес 8–10 с: нөмір (үлкен, News стилі) → түсіндіру → мысал/B-roll</li><li class="">34–40 с — «Қайсысын бүгін бастайсың? Пікірге нөмірін жаз»</li></ul>
+<h2>Шаблон 3. «Сұхбат / Talking head»</h2>
+<ul><li class=""><strong>Ұзақтығы:</strong> 30–60 с · <strong>Субтитр:</strong> Classic немесе Plate</li><li class="">Әр 3–5 с сайын <strong>jump cut</strong> немесе zoom (100% ↔ 115%) — бет біркелкі тұрмасын</li><li class="">Кілт сөзде: zoom + дыбыс эффектісі (whoosh/pop) + сары түс</li><li class="">Паузалар мен «ммм, енді...» кесіледі (CapCut → «Үзілістерді жою»)</li><li class="">Төменгі үштен бірде — аты-жөні плашкасы (Plate стилі, 3 с)</li></ul>
+<h2>Шаблон 4. «Дейін / Кейін» (трансформация)</h2>
+<ul><li class=""><strong>Ұзақтығы:</strong> 10–20 с · <strong>Субтитр:</strong> Hook + Neon</li><li class="">0–1 с — «ДЕЙІН» кадры + мәтін «3 ай бұрын...»</li><li class="">1–1.5 с — Ауысу: бит үстінде flash / whip pan / қол сілтеу</li><li class="">1.5–12 с — «КЕЙІН» + ырғақпен 4–6 кадр</li><li class="">Соңы — «Сен де бастай аласың. Сілтеме профильде»</li></ul>
+<h2>Шаблон 5. «Білдің бе? / Факт»</h2>
+<ul><li class=""><strong>Ұзақтығы:</strong> 15–30 с · <strong>Субтитр:</strong> News + Classic</li><li class="">0–2 с — «Мұны 90% адам білмейді» (сары плашка)</li><li class="">2–20 с — Факт + көрнекі дәлел (сурет, карта, инфографика)</li><li class="">20–25 с — «Досыңа жібер — ол да білсін»</li></ul>
+<h2>Шаблон 6. «Сатылым / Өнім жарнамасы (UGC)»</h2>
+<ul><li class=""><strong>Ұзақтығы:</strong> 20–30 с · <strong>Субтитр:</strong> Reels</li><li class="">0–3 с — Мәселе: «[Мәселе] шаршаттың ба?»</li><li class="">3–8 с — Өнім көрінеді (қолда, жақын кадр)</li><li class="">8–20 с — 3 артықшылық (әрқайсысы — бөлек кадр + 2–3 сөз субтитр)</li><li class="">20–25 с — Әлеуметтік дәлел: пікір/сан («2000+ клиент»)</li><li class="">25–30 с — Оффер + шұғылдық: «Бүгін ғана −20%. Сілтеме профильде»</li></ul>
+<h2>Шаблон 7. «Мультфильм / ИИ анимация әңгімесі»</h2>
+<ul><li class=""><strong>Ұзақтығы:</strong> 40–70 с · <strong>Субтитр:</strong> Emotional немесе Karaoke</li><li class="">Дауыс (өз дауысыңыз немесе ИИ) → мәтінді 6–10 сахнаға бөлу → әр сахнаға ИИ-кадр/видео (<code>03-ii-promptar.md</code>)</li><li class="">Бір кейіпкер барлық сахнада бірдей болуы керек — «кейіпкер картасын» бірінші жасаңыз</li><li class="">Сахна ауысуы: crossfade 0.3–0.5 с, әр кадрда жай қозғалыс (Ken Burns)</li></ul>
+<h2>Монтаж чек-листі (жариялау алдында)</h2>
+<ul><li class=" chk">Алғашқы 1 секундта қозғалыс/мәтін бар ма?</li><li class=" chk">Дауыс −14…−9 LUFS, музыка дауыстан 15–20 dB төмен</li><li class=" chk">Субтитр қауіпсіз аймақта, қазақ әріптері дұрыс</li><li class=" chk">Кадр 2–5 с-тан ұзақ тұрып қалмайды</li><li class=" chk">Соңында бір нақты CTA бар</li><li class=" chk">Обложка (cover): 3–5 сөз, Hook стилі, бет/эмоция</li><li class=" chk">Экспорт: 1080×1920, 30 fps, H.264, битрейт 10–16 Mbps</li></ul>
+<h2>Атау / сипаттама шаблоны</h2>
+<div class="code"><button class="copy" type="button" id="cp-shablon-1">Көшіру</button><pre><code>[Хук сөйлемі — видеодағыдай]
+[1–2 сөйлем мән]
+[Сұрақ → пікір үшін] 👇
+#қазақша #reels #[тақырып] #[қала] #[аудитория]</code></pre></div>
+</div></section>
+<section class="sec band" id="subtitr"><div class="wrap">
+<h2 class="t">Субтитр стильдері</h2>
+<p class="lede">Жоғарыдағы телефонда әр стильді көріп шығуға болады. Жолақты аймақтарға мәтін қоймаңыз: оны Reels батырмалары жабады.</p>
+<p>Шрифттер <code>kurs/fonts/</code> ішінде (тегін, OFL лицензия): <strong>Montserrat SemiBold / ExtraBold / Black</strong>, <strong>Bad Script</strong> (қолжазба, кирилл + қазақ әріптері бар). Телефонға орнату: файлды CapCut → Мәтін → Шрифт → «Импорт» (немесе iPhone-да «Файлдар» → шрифтті ашу).</p>
+<p>Түстер (HEX): ақ <code>#FFFFFF</code> · қара <code>#000000</code> · сары <code>#FFD65C</code> · қызғылт <code>#FF968C</code> · неон-қызғылт <code>#FF2D95</code> · көк-бірюза <code>#00FFFF</code> · жаңалық-сары <code>#FFD200</code> · қызыл <code>#D21E1E</code></p>
+<h2>Баптаулар кестесі (CapCut / VN / Premiere үшін)</h2>
+<p>Өлшем — 1080×1920 кадрға шаққанда. CapCut-та «Өлшем» шкаласы басқаша, сондықтан көзбен теңестіріңіз: мәтін ені кадрдың ~70–80% болсын.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>№</th><th>Стиль</th><th>Шрифт</th><th>Өлшем</th><th>Мәтін түсі</th><th>Контур / фон</th><th>Көлеңке</th><th>Орны</th><th>Бір экранда</th><th>Анимация</th><th>Қай видеоға</th></tr></thead><tbody><tr><td>1</td><td><strong>Classic</strong></td><td>Montserrat SemiBold</td><td>84</td><td>Ақ</td><td>Қара контур, қалыңдығы 4</td><td>Қара 50%, 2px</td><td>Төменнен 20%</td><td>4–5 сөз</td><td>Fade in 0.1с</td><td>Сұхбат, блог, туториал</td></tr><tr><td>2</td><td><strong>Reels</strong></td><td>Montserrat Black, БАС ӘРІП</td><td>118</td><td>Ақ, айтылып жатқан сөз <strong>сары</strong></td><td>Қара контур 8</td><td>жоқ</td><td>Ортадан сәл төмен</td><td>2–3 сөз</td><td>Pop / Bounce</td><td>Вирусты Reels, TikTok, Shorts</td></tr><tr><td>3</td><td><strong>Karaoke</strong></td><td>Montserrat ExtraBold</td><td>96</td><td>Ақ → <strong>сары</strong> боялып отырады</td><td>Қара контур 5</td><td>Қара 50%, 2px</td><td>Төменнен 22%</td><td>3–4 сөз</td><td>Karaoke (сөз бойынша)</td><td>Ән, өлең, мотивация, дұға</td></tr><tr><td>4</td><td><strong>Emotional</strong></td><td>Bad Script</td><td>120</td><td>Ақ, маңызды сөз сары / ауыр сөз қызғылт</td><td>Жұмсақ қара жарқырау (blur 8)</td><td>—</td><td>Төменнен 22%</td><td>3–4 сөз</td><td>Fade / жай шығу</td><td>Ана, отбасы, естелік, эмоция</td></tr><tr><td>5</td><td><strong>Plate</strong></td><td>Montserrat SemiBold</td><td>72</td><td>Қара, кілт сөз көк</td><td><strong>Ақ плашка</strong> (фон), ішкі шегініс 18</td><td>жоқ</td><td>Төменнен 20%</td><td>4–5 сөз</td><td>Slide up</td><td>Сарапшы, кеңес, подкаст</td></tr><tr><td>6</td><td><strong>News</strong></td><td>Montserrat ExtraBold, БАС ӘРІП</td><td>76</td><td>Қара, кілт сөз қызыл</td><td><strong>Сары плашка</strong> <code>#FFD200</code></td><td>жоқ</td><td>Төменнен 20%</td><td>3–4 сөз</td><td>Typewriter</td><td>Жаңалық, факт, «Білдің бе?»</td></tr><tr><td>7</td><td><strong>Cinema</strong></td><td>Montserrat SemiBold</td><td>60</td><td>Ақ</td><td>жоқ</td><td>Қара 45%, 2px, blur 1</td><td>Төменнен 12%</td><td>6–7 сөз</td><td>Fade</td><td>Фильм, влог, эстетика</td></tr><tr><td>8</td><td><strong>Neon</strong></td><td>Montserrat ExtraBold, БАС ӘРІП</td><td>104</td><td>Ақ, кілт сөз бірюза</td><td>Неон-қызғылт контур 5 + blur 5</td><td>—</td><td>Ортада</td><td>2–3 сөз</td><td>Flicker / Glow</td><td>Түнгі, музыка, тренд</td></tr><tr><td>9</td><td><strong>Hook</strong></td><td>Montserrat Black, БАС ӘРІП</td><td>124</td><td>1-жол ақ, 2-жол <strong>сары</strong></td><td>Қара контур 8</td><td>Қара 50%, 3px</td><td><strong>Жоғарыда</strong>, 13%</td><td>1–2 жол</td><td>Zoom in / Shake</td><td>Алғашқы 3 секундтық ілмек</td></tr></tbody></table></div>
+<h2>Субтитрдің 10 алтын ережесі</h2>
+<ol><li class=""><strong>Қауіпсіз аймақ</strong>: жоғарыдан 250px және төменнен 380px-ке мәтін қоймаңыз — Reels/TikTok батырмалары жабады. Оң жақтан 140px бос қалдырыңыз.</li><li class="">Бір экранда <strong>1–2 жол</strong>, әр жолда <strong>≤ 26 таңба</strong>. Reels стилінде — 2–3 сөз.</li><li class="">Субтитр дауыстан <strong>0.05–0.1 с бұрын</strong> шықсын — көз құлақтан баяу.</li><li class="">Сөйлем ортасынан бөлмеңіз: «Ал сен | ше?» емес, «Ал сен ше?».</li><li class="">Бір видеода <strong>ең көбі 2 шрифт</strong> (негізгі + акцент) және <strong>2 акцент түс</strong>.</li><li class="">Акцент түсті тек <strong>кілт сөздерге</strong> (10–15%): барлығы сары болса — ештеңе бөлінбейді.</li><li class="">Жарық фонда — контур не плашка міндетті; күңгірт фонда — көлеңке жеткілікті.</li><li class="">Эмоциялық видеода анимация баяу (fade), вирусты видеода — жылдам (pop, 0.1–0.15с).</li><li class="">Қазақ әріптерін тексеріңіз: <strong>ә ғ қ ң ө ұ ү һ і</strong> — шрифтте жоқ болса, «квадрат» шығады.</li><li class="">Автосубтитрден кейін <strong>міндетті түрде қолмен оқып шығыңыз</strong> — ИИ қазақ сөздерін жиі қате жазады.</li></ol>
+<h2>Стильді қалай қолдану керек</h2>
+<h3>А. CapCut (телефон/ПК)</h3>
+<ol><li class="">Мәтін → <strong>Авто субтитр</strong> (тіл: қазақ; болмаса — орыс, кейін түзетесіз) <strong>немесе</strong> Мәтін → Импорт → <code>subtitles.srt</code>.</li><li class="">Бір субтитрді таңдап, кестедегі баптауларды қойыңыз → <strong>«Барлық субтитрге қолдану»</strong>.</li><li class="">Стильді сақтаңыз: Мәтін → Стиль → <strong>«Сақтау / Add to favourites»</strong> — келесі видеода бір басумен.</li><li class="">Акцент сөзді бөлек таңдап, түсін ауыстырыңыз (Reels/Emotional стильдерінде).</li></ol>
+<h3>Б. Автоматты (Python + ffmpeg, осы репода)</h3>
+<div class="code"><button class="copy" type="button" id="cp-subtitr-1">Көшіру</button><pre><code>python3 kurs/subs.py --list                     # 9 стиль тізімі
+python3 kurs/subs.py --preview                  # превью сурет + kurs/styles.ass
+
+# SRT-дан, жолмен:
+python3 kurs/subs.py --srt out/subtitles.srt --style Classic --video video.mp4 --out out/classic.mp4
+
+# Сөз уақыттары бар JSON-нан (Whisper), белсенді сөз боялады:
+python3 kurs/subs.py --words data/timings.json --style Reels --mode highlight \
+        --emph &quot;шашу,гүл,мейірім&quot; --video video.mp4 --out out/reels.mp4
+
+# Караоке / бір-бір сөзден секіріп шығу:
+python3 kurs/subs.py --words data/timings.json --style Karaoke --mode karaoke --video video.mp4 --out out/k.mp4
+python3 kurs/subs.py --words data/timings.json --style Reels   --mode pop     --video video.mp4 --out out/pop.mp4
+
+# Тек .ass файл (Aegisub, Premiere, DaVinci-ге импорт):
+python3 kurs/subs.py --srt out/subtitles.srt --style Emotional --ass-only --out out/emotional.ass</code></pre></div>
+<p>Параметрлер: <code>--max-words N</code> (бір экрандағы сөз саны), <code>--no-upper</code> (БАС ӘРІПті өшіру), <code>--emph</code> (бөлектелетін сөздер).</p>
+<h3>В. Aegisub / Premiere / DaVinci</h3>
+<p><code>kurs/styles.ass</code> — 9 стильдің бәрі бар. Aegisub: Subtitle → Styles Manager → Import from script → <code>styles.ass</code>.</p>
+</div></section>
+<section class="sec band" id="prompt"><div class="wrap">
+<h2 class="t">ИИ құралдарына дайын промпттар</h2>
+<p><code>[квадрат жақшадағыны]</code> өзіңіздің мәліметіңізбен ауыстырыңыз. Мәтіндік промпттар — қазақша (ChatGPT, Claude, Gemini түсінеді). Сурет/видео промпттары — <strong>ағылшынша</strong> (генераторлар ағылшынша жақсырақ түсінеді).</p>
+<h2>А. Мәтін және сценарий (ChatGPT / Claude / Gemini)</h2>
+<h3>А1. Видео идеялары</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-1">Көшіру</button><pre><code>Сен — қазақ тіліндегі Instagram Reels және TikTok контент-стратегісің.
+Менің аудиториям: [мысалы: 25–40 жастағы жас аналар, Алматы].
+Тақырыбым: [мысалы: декрет, ана болу, отбасы].
+Маған 15 видео идеясын бер. Әрқайсысына:
+1) хук (алғашқы 3 секундта айтылатын сөйлем, 8 сөзден аспасын),
+2) формат (эмоциялық әңгіме / кеңес / факт / дейін-кейін),
+3) неге адамдар пікір жазады не бөліседі — 1 сөйлеммен.
+Кесте түрінде бер. Клише мен ағылшын сөздерін қолданба.</code></pre></div>
+<h3>А2. Толық сценарий (эмоциялық әңгіме)</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-2">Көшіру</button><pre><code>Қазақ тілінде [60] секундтық Reels видеоға дауыстап оқылатын мәтін жаз.
+Тақырып: [декреттегі ананы ешкім байқамайды].
+Құрылым:
+- Хук (0–5 с): таныс сәт + «Ал сен ше?» сияқты бұрылыс сұрақ
+- Таныс сахна (5–20 с): бәрі көрген нақты детальдар (шашу, гүл, камера...)
+- Терең мән (20–45 с): кейіпкердің ешкім көрмейтін сезімі, нақты бейнелер
+- Жылы шешім (45–55 с): қарапайым, бірақ қатты әсер ететін ой
+- Сұрақ-CTA (55–60 с): пікірге жазуға шақыратын сұрақ + 👇
+Талаптар: 130–150 сөз; қысқа сөйлемдер; сөйлеу тілі, жасанды пафоссыз;
+әр сөйлем дауыстап оқуға ыңғайлы; 2–3 жерге «...» кідіріс қой.
+Соңында бөлек: (1) экранда үлкен шығатын хук-мәтін 2 жолмен,
+(2) сары түспен бөлектеуге болатын 15 кілт сөз, (3) соңғы кадрдағы ұран (3 сөз).</code></pre></div>
+<h3>А3. Хук генераторы</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-3">Көшіру</button><pre><code>Мына видео тақырыбына 20 түрлі хук жаз: [тақырып].
+5 түрден 4-тен: сұрақ, шок-факт, қарама-қайшылық («Бәрі X дейді, бірақ...»),
+жеке тарих («3 жыл бұрын мен...»), тыйым («Мұны ешқашан істеме»).
+Әр хук 4–9 сөз, қазақша, ауызекі. Ең күшті 3-еуін белгіле және неге екенін түсіндір.</code></pre></div>
+<h3>А4. Бар мәтінді Reels-ке бейімдеу</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-4">Көшіру</button><pre><code>Мына мәтінді [45] секундтық Reels сценарийіне айналдыр:
+&quot;&quot;&quot;
+[мәтін]
+&quot;&quot;&quot;
+Ұзақ сөйлемдерді қысқарт, хукты басына шығар, әр 2–3 секундқа бір ой келсін.
+Нәтижені кесте түрінде бер: | Уақыт | Дауыс мәтіні | Экрандағы мәтін | Кадрда не көрінеді |</code></pre></div>
+<h3>А5. Автосубтитрді түзету (ең пайдалы промпт!)</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-5">Көшіру</button><pre><code>Бұл — қазақ тіліндегі видеоның автоматты субтитрі (SRT). Онда сөздер қате танылған.
+Түпнұсқа мәтін төменде. Блок нөмірлеріне және уақыт белгілеріне
+(00:00:01,200 --&gt; ...) мүлде тиіспе. Тек мәтін жолдарын түпнұсқаға сәйкес түзет:
+емле, қазақ әріптері (ә ғ қ ң ө ұ ү һ і), тыныс белгілері.
+Әр субтитр жолы 26 таңбадан аспасын; асса — сол блок ішінде 2 жолға бөл.
+Нәтижені тек SRT форматында қайтар.
+
+ТҮПНҰСҚА МӘТІН:
+&quot;&quot;&quot;[мәтін]&quot;&quot;&quot;
+
+SRT:
+&quot;&quot;&quot;[srt]&quot;&quot;&quot;</code></pre></div>
+<h3>А6. Кілт сөздер және түс картасы</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-6">Көшіру</button><pre><code>Мына мәтіннен субтитрде түспен бөлектелетін сөздерді тап:
+- САРЫ (#FFD65C): жылы, үмітті, маңызды сөздер
+- ҚЫЗҒЫЛТ (#FF968C): ауыр, мұңды, ауыртпалық сөздер
+Барлық сөздің 10–15%-нан аспасын. Нәтиже: екі тізім, үтірмен, сөз түрі мәтіндегідей.
+&quot;&quot;&quot;[мәтін]&quot;&quot;&quot;</code></pre></div>
+<blockquote>Нәтижені <code>kurs/subs.py --emph &quot;...&quot;</code> параметріне немесе CapCut-та қолмен қолдануға болады.</blockquote>
+<h3>А7. Сипаттама, хэштег, обложка</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-7">Көшіру</button><pre><code>Мына Reels видеосына:
+1) 3 нұсқа сипаттама (caption): 1-жол хук, 2–3 сөйлем, соңында пікірге сұрақ, 1–2 эмодзи;
+2) 15 хэштег: 5 кең (#қазақша т.б.), 5 тақырыптық, 5 тар/жергілікті;
+3) обложкаға 3 нұсқа мәтін (3–5 сөз, қызығушылық тудыратын).
+Видео мазмұны: [қысқаша].</code></pre></div>
+<h3>А8. Сахналарға бөлу (ИИ видео үшін)</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-8">Көшіру</button><pre><code>Мына дауыс мәтінін [8–10] визуалды сахнаға бөл. Әр сахнаға:
+| № | Уақыт (с) | Мәтін үзіндісі | Кадр сипаттамасы (қазақша) | Камера қозғалысы | Ағылшынша промпт (60 сөзге дейін) |
+Барлық ағылшынша промпттың соңына бірдей стиль сөйлемін қос: &quot;[стиль блогы]&quot;.
+Кейіпкерлер әр сахнада бірдей сипатталсын: [кейіпкер картасы].
+Мәтін: &quot;&quot;&quot;[мәтін]&quot;&quot;&quot;</code></pre></div>
+<h2>Б. Дауыс (ElevenLabs / CapCut TTS / басқа TTS)</h2>
+<p><strong>ElevenLabs баптаулары (эмоциялық әңгіме үшін):</strong> Model — Multilingual v2 (немесе жаңасы) · Stability 35–45% · Similarity 75% · Style 20–35% · Speaker boost — қосулы · Жылдамдық 0.9–0.95. <strong>Кеңес-видео үшін:</strong> Stability 50–60%, Style 0–15%, жылдамдық 1.0–1.1.</p>
+<p>Мәтінді дауысқа дайындау промпты (ChatGPT):</p>
+<div class="code"><button class="copy" type="button" id="cp-prompt-9">Көшіру</button><pre><code>Мына қазақ мәтінін TTS (жасанды дауыс) үшін дайында:
+- сандарды сөзбен жаз (2024 → екі мың жиырма төртінші);
+- қысқартуларды толық жаз;
+- кідіріс керек жерге &quot;...&quot; қой, екпін керек сөзден кейін &quot;—&quot; қой;
+- сөйлемдерді 15 сөзден қысқа қыл. Мағынасын өзгертпе.
+&quot;&quot;&quot;[мәтін]&quot;&quot;&quot;</code></pre></div>
+<blockquote>Қазақ дауысы табиғи шықпаса: өз дауысыңызды жазыңыз (тыныш бөлме, телефон аузыңыздан 15–20 см) → CapCut «Шуды азайту» → «Дауысты жақсарту».</blockquote>
+<h2>В. Сурет генерациясы (Midjourney / DALL·E / Ideogram / Flux / Leonardo)</h2>
+<h3>В1. Стиль блоктары (промпт соңына қосасыз)</h3>
+<div class="scroll"><table class=""><thead><tr><th>Стиль</th><th>Ағылшынша стиль блогы</th></tr></thead><tbody><tr><td>Тоқылған + саз 3D (уютты)</td><td><code>knitted wool and clay 3D style, felt textures, cozy, warm lamp light, soft rim light, deep navy background, shallow depth of field, 9:16</code></td></tr><tr><td>Pixar-тәрізді 3D</td><td><code>3D animated movie style, soft global illumination, expressive big eyes, subsurface skin, cinematic lighting, 9:16</code></td></tr><tr><td>2D мультфильм</td><td><code>flat 2D cartoon illustration, clean thick outlines, soft pastel palette, simple shapes, storybook look, 9:16</code></td></tr><tr><td>Акварель</td><td><code>soft watercolor illustration, paper texture, gentle bleeding colors, warm and nostalgic, 9:16</code></td></tr><tr><td>Кино-реализм</td><td><code>cinematic photo, 35mm film, natural light, shallow depth of field, subtle film grain, realistic skin, 9:16</code></td></tr><tr><td>Аниме</td><td><code>anime style, detailed background, soft cel shading, golden hour light, emotional atmosphere, 9:16</code></td></tr></tbody></table></div>
+<blockquote>Midjourney-де пропорция: <code>--ar 9:16</code>, стильді бекіту: <code>--sref [сурет сілтемесі]</code>, кейіпкерді бекіту: <code>--cref [сурет сілтемесі]</code> (немесе жаңа нұсқадағы баламасы).</blockquote>
+<h3>В2. Кейіпкер картасы (бірінші осыны жасаңыз)</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-10">Көшіру</button><pre><code>Character sheet of [a young Kazakh mother, 28 years old, long dark hair in a low bun,
+soft round face, beige knitted cardigan, tired but kind eyes], front view, side view,
+3/4 view, full body and close-up face, neutral light grey background, [стиль блогы]</code></pre></div>
+<p>Кейін әр сахнада сол сипаттаманы <strong>сөзбе-сөз</strong> қайталаңыз + картаны референс ретінде жүктеңіз.</p>
+<h3>В3. Сахна промпты — формула</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-11">Көшіру</button><pre><code>[Кім] + [не істеп жатыр] + [қайда] + [эмоция] + [жарық] + [камера/ракурс] + [стиль блогы]</code></pre></div>
+<p>Мысалдар:</p>
+<div class="code"><button class="copy" type="button" id="cp-prompt-12">Көшіру</button><pre><code>A young Kazakh mother standing alone at the maternity hospital door, relatives with
+flowers and balloons crowd around the newborn, nobody looks at her, quiet sadness,
+warm evening light from behind, wide shot, [стиль блогы]</code></pre></div>
+<div class="code"><button class="copy" type="button" id="cp-prompt-13">Көшіру</button><pre><code>Close-up of a tired mother rocking a baby at night, swollen eyes, dim blue moonlight
+through the window, single warm night lamp, intimate and fragile mood, [стиль блогы]</code></pre></div>
+<div class="code"><button class="copy" type="button" id="cp-prompt-14">Көшіру</button><pre><code>Husband hugging his wife from behind in a cozy kitchen, she smiles with relief,
+warm golden lamp light, steam from tea cups, medium shot, [стиль блогы]</code></pre></div>
+<h3>В4. Обложка (cover)</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-15">Көшіру</button><pre><code>Vertical 9:16 social media cover, [кейіпкер] with [эмоция] facial expression,
+big empty space in the upper third for headline text, high contrast, vivid but warm
+colors, clean background, [стиль блогы]</code></pre></div>
+<blockquote>Мәтінді суретке ИИ-мен жазбаңыз — қазақ әріптері бұзылады. Мәтінді CapCut/Canva-да қосыңыз (Hook стилі).</blockquote>
+<h2>Г. Видео генерациясы (Kling / Veo / Hailuo / Runway / Sora / Pika)</h2>
+<p><strong>Ең жақсы тәсіл: «Сурет → Видео» (image-to-video).</strong> Алдымен В бөліміндегідей сурет жасап, оны жандандырасыз — кейіпкер тұрақты қалады.</p>
+<h3>Г1. Формула</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-16">Көшіру</button><pre><code>[Негізгі әрекет — 1 ғана] + [қосымша жай қозғалыс] + [камера қозғалысы] + [атмосфера] + [темп]</code></pre></div>
+<h3>Г2. Камера қозғалысы сөздігі</h3>
+<div class="scroll"><table class=""><thead><tr><th>Қазақша</th><th>Ағылшынша</th><th>Эффект</th></tr></thead><tbody><tr><td>Баяу жақындау</td><td><code>slow push-in</code></td><td>Эмоцияны күшейту</td></tr><tr><td>Алыстау</td><td><code>slow pull-back</code></td><td>Жалғыздық, финал</td></tr><tr><td>Айналып өту</td><td><code>orbit around the subject</code></td><td>Драма, «вау»</td></tr><tr><td>Қолдан түсірілген</td><td><code>handheld, subtle shake</code></td><td>Шынайылық, UGC</td></tr><tr><td>Жоғарыдан</td><td><code>top-down shot</code></td><td>Тамақ, үстел, бала</td></tr><tr><td>Статикалық</td><td><code>static camera, locked off</code></td><td>Тыныштық</td></tr><tr><td>Тез бұрылу</td><td><code>whip pan</code></td><td>Ауысу (transition)</td></tr></tbody></table></div>
+<h3>Г3. Дайын видео промпттары</h3>
+<div class="code"><button class="copy" type="button" id="cp-prompt-17">Көшіру</button><pre><code>The mother slowly turns her head toward the camera and gives a small tired smile,
+her hair gently moving, the baby breathing softly in her arms, slow push-in,
+warm lamp light flickering slightly, calm and emotional, slow pace</code></pre></div>
+<div class="code"><button class="copy" type="button" id="cp-prompt-18">Көшіру</button><pre><code>Relatives laugh and lean over the newborn while the mother in the background slowly
+fades into shadow, light dims around her, static camera, melancholic mood</code></pre></div>
+<div class="code"><button class="copy" type="button" id="cp-prompt-19">Көшіру</button><pre><code>Snow falling softly outside the window at night, the mother rocks the baby,
+curtains moving gently, slow pull-back, quiet and lonely atmosphere</code></pre></div>
+<p><strong>Негатив промпт (бар болса):</strong> <code>distorted faces, extra fingers, morphing, flicker, text, watermark, blurry, fast motion</code></p>
+<p><strong>Кеңестер:</strong> 5 с клип таңдаңыз (10 с-та бұзылу көп) · бір промптта бір әрекет · әр сахнаға 2–3 нұсқа генерациялап, ең жақсысын таңдаңыз · тегін кредитті «сурет → видео»-ға жұмсаңыз.</p>
+<h2>Д. Музыка (Suno / Udio)</h2>
+<div class="code"><button class="copy" type="button" id="cp-prompt-20">Көшіру</button><pre><code>Soft emotional piano instrumental, slow tempo 70 bpm, warm and nostalgic,
+gentle strings joining in the second half, no vocals, cinematic, for a short video
+about motherhood</code></pre></div>
+<div class="code"><button class="copy" type="button" id="cp-prompt-21">Көшіру</button><pre><code>Upbeat motivational lo-fi beat, 100 bpm, light percussion, positive energy,
+no vocals, loopable, for Instagram reels</code></pre></div>
+<div class="code"><button class="copy" type="button" id="cp-prompt-22">Көшіру</button><pre><code>Kazakh folk inspired instrumental, dombra melody with soft modern beat,
+uplifting, 90 bpm, no vocals</code></pre></div>
+<blockquote>Платформада қолдануға лицензиясын тексеріңіз (тегін тариф кейде коммерцияға рұқсат бермейді).</blockquote>
+<h2>Е. Монтаждағы ИИ (CapCut)</h2>
+<div class="scroll"><table class=""><thead><tr><th>Функция</th><th>Қайда</th><th>Не үшін</th></tr></thead><tbody><tr><td>Авто субтитр</td><td>Мәтін → Авто субтитр</td><td>Дауысты мәтінге айналдыру (кейін түзету!)</td></tr><tr><td>Шуды азайту</td><td>Аудио → Шуды азайту</td><td>Фондағы шуды жою</td></tr><tr><td>Дауысты жақсарту</td><td>Аудио → Enhance voice</td><td>Студиялық дыбыс</td></tr><tr><td>Үзілістерді жою</td><td>Құралдар → Remove silences</td><td>Сұхбатты жылдамдату</td></tr><tr><td>Фонды жою</td><td>Видео → Фонды жою</td><td>Кейіпкерді басқа фонға қою</td></tr><tr><td>Авто рефрейм</td><td>Пропорция → Авто</td><td>16:9 → 9:16 (бет ортада қалады)</td></tr><tr><td>Бит синхроны</td><td>Аудио → Beats</td><td>Кесуді музыка битіне қою</td></tr><tr><td>Ретуш</td><td>Бет → Ретуш</td><td>Бетті жұмсарту (5–15%, асырмаңыз)</td></tr></tbody></table></div>
+<h2>Ж. Толық пайплайн (1 видео ~ 1–2 сағат)</h2>
+<ol><li class=""><strong>Идея + сценарий</strong> → А1, А2 промпттары (15 мин)</li><li class=""><strong>Дауыс</strong> → өз дауысыңыз немесе Б бөлімі (10 мин)</li><li class=""><strong>Сахналарға бөлу</strong> → А8 (5 мин)</li><li class=""><strong>Кейіпкер картасы + сахна суреттері</strong> → В2, В3 (20–30 мин)</li><li class=""><strong>Суретті видеоға айналдыру</strong> → Г бөлімі (20–30 мин)</li><li class=""><strong>Музыка</strong> → Д (5 мин)</li><li class=""><strong>Монтаж</strong> → <code>01-shablondar.md</code> шаблоны бойынша (20 мин)</li><li class=""><strong>Субтитр</strong> → авто субтитр → А5 промптымен түзету → <code>02-subtitr-stilderi.md</code> стилі (10 мин)</li><li class=""><strong>Обложка + сипаттама</strong> → В4, А7 (5 мин)</li></ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Шрифттер: Montserrat және Bad Script, Google Fonts-та тегін. Курс файлдары (styles.ass, subs.py, шрифттер) репозиторийдің kurs папкасында.</div></footer>
+<script>
+{
+const S=[
+ ['Classic','Әмбебап: ақ мәтін, қара контур. Сұхбат, блог, туториал.','Montserrat SemiBold · 84 · ақ · контур 4','Ал сен ше?.. Сен мықтысың'],
+ ['Reels','Вирусты Reels/TikTok: ірі, бас әріп, 2–3 сөз, айтылып жатқан сөз сары.','Montserrat Black · 118 · ақ/сары · контур 8','Ал сен ше?'],
+ ['Karaoke','Сөз айтылған сайын сарыға боялады. Ән, өлең, мотивация.','Montserrat ExtraBold · 96 · ақ → сары · контур 5','Анаға қамқор бол!'],
+ ['Emotional','Қолжазба шрифт, жұмсақ көлеңке. Ана, отбасы, естелік.','Bad Script · 120 · ақ, кілт сөз сары · blur 8','Сен жалғыз емессің'],
+ ['Plate','Ақ плашка ішінде қара мәтін. Сарапшы, кеңес, подкаст.','Montserrat SemiBold · 72 · қара · ақ фон','Ал сен ше?.. Сен мықтысың'],
+ ['News','Сары плашка, бас әріп. Жаңалық, факт, «Білдің бе?».','Montserrat ExtraBold · 76 · қара · сары фон','Мұны көпшілік білмейді'],
+ ['Cinema','Кішкентай, төмен, контурсыз. Фильм, влог, эстетика.','Montserrat SemiBold · 60 · ақ · көлеңке','Ал сен ше?.. Сен мықтысың, сен жалғыз емессің'],
+ ['Neon','Қызғылт неон жарқырау. Түнгі, музыка, тренд.','Montserrat ExtraBold · 104 · ақ · неон контур','Ал сен ше?'],
+ ['Hook','Жоғарыдағы алғашқы 3 секундтық ілмек.','Montserrat Black · 124 · ақ/сары · контур 8','Бәрі сәбиге қуанды... ал ана ше?']
+];
+const sub=document.getElementById('sub'),cap=document.getElementById('cap'),chips=document.getElementById('chips');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,k=0,words=[];
+chips.innerHTML=S.map((s,i)=>`<button type="button" class="chip" id="st-${s[0]}" aria-pressed="${i==0}">${i+1}. ${s[0]}</button>`).join('');
+const paint=()=>{
+ const n=S[cur][0];
+ sub.querySelectorAll('.w').forEach((w,i)=>{
+  const on=n=='Hook'?i>=3:n=='Karaoke'?i==k:i==k;
+  w.className='w'+(on?' on':'')+(n=='Karaoke'&&i<k?' past':'');
+ });
+};
+const show=i=>{
+ cur=i;k=0;const [n,d,p,t]=S[i];
+ words=t.split(' ');
+ sub.className='sub s-'+n;
+ const inner=words.map(w=>`<span class="w">${w}</span>`).join(' ');
+ sub.innerHTML=(n=='Plate'||n=='News')?`<span class="t">${inner}</span>`:n=='Hook'?inner.replace('</span> <span class="w">ал','</span><br><span class="w">ал'):inner;
+ cap.textContent=d+' '+p+'.';
+ chips.querySelectorAll('.chip').forEach((c,j)=>c.setAttribute('aria-pressed',j==i));
+ paint();
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show([...chips.children].indexOf(b))});
+show(0);
+if(!still)setInterval(()=>{k=(k+1)%(words.length+1);paint()},650);
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.copy');if(!b)return;
+ try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Көшірілді'}
+ catch(_){const r=document.createRange();r.selectNodeContents(b.nextElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Белгіленді, Ctrl+C басыңыз'}
+ setTimeout(()=>b.textContent='Көшіру',1800);
+});
+}
+</script>
+</body>
+</html>
