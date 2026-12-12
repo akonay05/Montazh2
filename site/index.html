@@ -328,7 +328,7 @@ footer{padding:28px max(5vw,16px) 96px;font-size:14px;color:var(--soft);display:
  const num = CONFIG.whatsapp.replace(/\D/g,'');
  if (num) {
   const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Сәлеметсіз бе! «Телефонмен монтаж» курсына жазылғым келеді (1 990 ₸).');
-  document.querySelectorAll('.wa').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener'});
+  document.querySelectorAll('a.btn').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener'});
  }
  if (CONFIG.phoneShown) document.getElementById('contact').innerHTML = 'WhatsApp: <span class="nowrap">' + esc(CONFIG.phoneShown) + '</span>';
 }
