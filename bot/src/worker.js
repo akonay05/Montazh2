@@ -4,7 +4,7 @@
 //   BOT_TOKEN      — @BotFather берген token (Secret). Кодта немесе GitHub-та сақталмайды.
 //   WEBHOOK_SECRET — кез келген ұзын кездейсоқ жол (Secret). Telegram-нан келген сұрауды тексереді.
 //   ADMIN_CHAT_ID  — сіздің чат ID (ботқа /myid деп жазсаңыз көрсетеді). Чектер осыған келеді.
-//   KASPI_DETAILS  — төлем деректемелері, мысалы: «Kaspi Gold: +7 707 025 15 05 (Абсалим А.)».
+//   KASPI_DETAILS  — (міндетті емес) төлем деректемелері; берілмесе DEFAULT_KASPI қолданылады.
 //   COURSE_LINK    — курсқа кіру сілтемесі (жабық Telegram-арнаның шақыру сілтемесі).
 //   PRICE          — (міндетті емес) баға мәтіні, әдепкі «1 990 ₸».
 // Байланыс (Binding): DB — D1 дерекқоры, schema.sql бойынша жасалған.
@@ -16,6 +16,8 @@
 
 const COURSE = 'Телефонмен монтаж';
 const PHONE_BUTTON = '📱 Нөмірімді жіберу';
+// Әдепкі Kaspi деректемелері (құпия емес, оқушыға көрсетіледі). KASPI_DETAILS айнымалысы берілсе, соны қолданады.
+const DEFAULT_KASPI = 'Kaspi: +7 707 025 15 05 (алушы: Абсалим А.)';
 
 export default {
   async fetch(request, env, ctx) {
@@ -25,7 +27,7 @@ export default {
       if (url.pathname === '/setup' && request.method === 'GET') return await setup(url, env);
       if (url.pathname === '/health') {
         return json({ ok: true, bot_token: !!env.BOT_TOKEN, webhook_secret: !!env.WEBHOOK_SECRET, db: !!env.DB,
-          admin_chat_id: !!env.ADMIN_CHAT_ID, kaspi_details: !!env.KASPI_DETAILS, course_link: !!env.COURSE_LINK });
+          admin_chat_id: !!env.ADMIN_CHAT_ID, kaspi_details: kaspi(env), course_link: !!env.COURSE_LINK });
       }
       if (url.pathname === '/') return new Response('Montazh bot is running', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       return new Response('Not found', { status: 404 });
@@ -160,10 +162,10 @@ async function onStart(env, msg, text) {
 // ---------- төлем ----------
 
 function price(env) { return (env.PRICE || '1 990 ₸').trim(); }
+function kaspi(env) { return (env.KASPI_DETAILS || '').trim() || DEFAULT_KASPI; }
 
 function sendPaymentInfo(env, chatId, reminder = false) {
-  const details = (env.KASPI_DETAILS || '').trim();
-  const pay = details ? esc(details) : 'деректемелер жақын арада осы чатқа жіберіледі';
+  const pay = esc(kaspi(env));
   const head = reminder ? 'Курсқа кіру үшін төлем жасап, чекті осы чатқа жіберіңіз.' : '<b>3-қадам. Төлем</b>';
   return send(env, chatId,
     `${head}\n\n💳 Курс бағасы: <b>${esc(price(env))}</b>\nKaspi арқылы аударыңыз:\n<b>${pay}</b>\n\nТөлегеннен кейін <b>Kaspi чегін</b> (скриншот немесе PDF) осы чатқа жіберіңіз. Чек расталған соң курсқа кіру сілтемесі келеді.`);
@@ -323,9 +325,8 @@ async function setup(url, env) {
   await env.DB.prepare('SELECT receipt_file_id FROM students LIMIT 1').first(); // кесте жаңа схемамен бар ма
   const warnings = [];
   if (!env.ADMIN_CHAT_ID) warnings.push('ADMIN_CHAT_ID орнатылмаған: чектер ешкімге келмейді. Ботқа /myid деп жазып, ID-ді қосыңыз.');
-  if (!env.KASPI_DETAILS) warnings.push('KASPI_DETAILS орнатылмаған: оқушы төлем деректемелерін көрмейді.');
   if (!/^https:\/\//.test(env.COURSE_LINK || '')) warnings.push('COURSE_LINK орнатылмаған: төлемнен кейін сілтеме берілмейді.');
-  return json({ ok: hook.ok, bot: me.result && me.result.username, webhook: info.result && info.result.url, warnings });
+  return json({ ok: hook.ok, bot: me.result && me.result.username, webhook: info.result && info.result.url, kaspi: kaspi(env), warnings });
 }
 
 // ---------- helpers ----------

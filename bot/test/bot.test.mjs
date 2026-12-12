@@ -149,6 +149,12 @@ test('батырманы екі рет басу немесе бөгде адам
   assert.match(calls.find(c => c.method === 'answerCallbackQuery').body.text, /бұрын расталған/);
 });
 
+test('KASPI_DETAILS берілмесе — әдепкі деректемелер көрсетіледі', async () => {
+  delete env.KASPI_DETAILS;
+  await register();
+  assert.match(last().text, /Kaspi: \+7 707 025 15 05 \(алушы: Абсалим А\.\)/);
+});
+
 test('төлем кезеңінде мәтін немесе жарамсыз файл жіберсе — деректемелерді қайта көрсетеді', async () => {
   await register();
   calls = [];
@@ -247,11 +253,13 @@ test('/setup: кілтсіз 403; кілтпен webhook (callback_query қос�
   let r = await worker.fetch(new Request('https://bot.example/setup?key=nope'), env, {});
   assert.equal(r.status, 403);
   delete env.KASPI_DETAILS;
+  env.COURSE_LINK = '';
   r = await worker.fetch(new Request(`https://bot.example/setup?key=${SECRET}`), env, {});
   const body = await r.json();
   assert.equal(body.ok, true);
   assert.equal(body.bot, 'MontazhReelsKZBot');
   assert.equal(body.warnings.length, 1);
+  assert.equal(body.kaspi, 'Kaspi: +7 707 025 15 05 (алушы: Абсалим А.)');
   const wh = calls.find(c => c.method === 'setWebhook').body;
   assert.equal(wh.url, 'https://bot.example/telegram');
   assert.equal(wh.secret_token, SECRET);
