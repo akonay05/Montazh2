@@ -1,0 +1,15 @@
+# Cloudflare Worker баптауы. Token мен құпия кілттер мұнда ЖАЗЫЛМАЙДЫ:
+# оларды `npx wrangler secret put BOT_TOKEN` арқылы немесе Cloudflare панеліндегі
+# Settings → Variables and Secrets бөлімінде қосыңыз.
+name = "montazh-bot"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "montazh-bot"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+# Курсқа кіру сілтемесі (жабық Telegram-арна). Панельден де өзгертуге болады.
+COURSE_LINK = ""

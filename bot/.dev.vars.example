@@ -1,0 +1,6 @@
+# Жергілікті тексеру үшін осы файлды .dev.vars деп көшіріп, мәндерді толтырыңыз.
+# .dev.vars файлы GitHub-қа жүктелмейді (.gitignore).
+BOT_TOKEN=123456:ABC-your-token-from-BotFather
+WEBHOOK_SECRET=any-long-random-string
+COURSE_LINK=https://t.me/+your_private_channel_invite
+ADMIN_CHAT_ID=

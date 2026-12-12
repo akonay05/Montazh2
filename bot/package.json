@@ -1,0 +1,10 @@
+{
+  "name": "montazh-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --no-warnings test/*.test.mjs",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute montazh-bot --remote --file=schema.sql"
+  }
+}
